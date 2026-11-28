@@ -610,7 +610,7 @@
   .tool-tile:active{transform:scale(0.98);}
   .tool-tile.is-beta{border-style:dashed;}
   .tt-icon{font-size:16px;}
-  .tt-label{flex:1; min-width:0; word-break:break-word;}
+  .tt-label{flex:1; min-width:0; word-break:keep-all; overflow-wrap:normal; hyphens:none;}
   .seg{display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; flex-wrap:wrap;}
   .seg-btn{background:var(--panel2); color:var(--muted); border:none; padding:10px 12px; font-size:12px; font-weight:700; cursor:pointer;}
   .seg-btn.active{background:var(--yellow); color:#12151A;}
@@ -676,11 +676,11 @@
   html[lang="ta"] body, html[lang="hi"] body{ font-weight:500; }
   html[lang="ta"] :is(h1,h2,h3,.btn,.lang-btn,.chip,.navbtn,.feature-title,.hero-title,
     .tool-tile,.screen-title,.tile-btn,.status-label,.beta-badge,.feature-badge,
-    .ack-box h3,.mini-title,.cat-name,.share-btn,.seg-btn,.ack-lang,.ack-btn,
+    .ack-box h3,.mini-title,.cat-name,.drawer-title,.share-btn,.seg-btn,.ack-lang,.ack-btn,
     .example-btn,.lang-menu-item),
   html[lang="hi"] :is(h1,h2,h3,.btn,.lang-btn,.chip,.navbtn,.feature-title,.hero-title,
     .tool-tile,.screen-title,.tile-btn,.status-label,.beta-badge,.feature-badge,
-    .ack-box h3,.mini-title,.cat-name,.share-btn,.seg-btn,.ack-lang,.ack-btn,
+    .ack-box h3,.mini-title,.cat-name,.drawer-title,.share-btn,.seg-btn,.ack-lang,.ack-btn,
     .example-btn,.lang-menu-item){
     font-weight:600 !important;
   }
@@ -760,7 +760,17 @@
     transition:transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
   }
   .tool-tile{position:relative;}
-  .tool-tile .tt-label{flex:1; min-width:0; overflow-wrap:break-word;}
+  .tool-tile .tt-label{flex:1; min-width:0; word-break:keep-all; overflow-wrap:normal; hyphens:none;}
+  .chip, .cat-item, .hero-title, .mini-title, .navbtn, .tt-label{
+    word-break:keep-all; overflow-wrap:normal; hyphens:none;
+  }
+  html[lang="ta"] .tool-tile, html[lang="hi"] .tool-tile{font-size:11.5px;}
+  @media (max-width:360px){
+    .content{padding-left:12px; padding-right:12px;}
+    .tool-grid{gap:6px;}
+    .tool-tile{padding:10px 8px; gap:6px;}
+    html[lang="ta"] .tool-tile, html[lang="hi"] .tool-tile{font-size:11px;}
+  }
   .tool-tile.is-beta{padding-top:18px;}
   .tool-tile .beta-badge{position:absolute; top:5px; right:6px; margin:0;}
   .tool-tile:active{transform:scale(0.98); background:#1A2028; border-color:var(--accent-line);}
