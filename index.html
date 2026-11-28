@@ -579,6 +579,52 @@
   .navbtn.active{color:var(--yellow);}
 
   code.mono{font-family:ui-monospace,'SF Mono','Roboto Mono','Courier New',monospace; color:var(--yellow);}
+  /* ---- v1 launch fixes ---- */
+  .chips.chips-wrap{flex-wrap:wrap; overflow-x:visible;}
+  .ai-card-header{flex-wrap:wrap; gap:8px;}
+  .beta-badge{display:inline-block; font-size:9px; font-weight:800; letter-spacing:0.5px; padding:2px 6px; border-radius:6px; background:rgba(167,139,250,0.18); color:var(--purple); border:1px solid rgba(167,139,250,0.45); vertical-align:middle; margin-left:4px; text-transform:uppercase; line-height:1.3;}
+  .beta-notice{background:rgba(167,139,250,0.08); border:1px solid rgba(167,139,250,0.35); color:var(--text); border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.45; margin-bottom:14px;}
+  .tool-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .tool-tile{display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px 10px; font-size:12.5px; font-weight:600; color:var(--text); cursor:pointer; min-height:48px; line-height:1.25; min-width:0;}
+  .tool-tile:active{transform:scale(0.98);}
+  .tool-tile.is-beta{border-style:dashed;}
+  .tt-icon{font-size:16px;}
+  .tt-label{flex:1; min-width:0; word-break:break-word;}
+  .seg{display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; flex-wrap:wrap;}
+  .seg-btn{background:var(--panel2); color:var(--muted); border:none; padding:10px 12px; font-size:12px; font-weight:700; cursor:pointer;}
+  .seg-btn.active{background:var(--yellow); color:#12151A;}
+  .angle-ref-row{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+  .angle-diagram{flex-shrink:0; line-height:0;}
+  .angle-equiv{color:var(--yellow); margin-top:4px;}
+  input.invalid{border-color:var(--red) !important; box-shadow:0 0 0 1px var(--red);}
+  .err-card{border-color:rgba(228,87,46,0.6) !important;}
+  .err-card h3{color:var(--red);}
+  .assumed{display:inline-block; font-size:9.5px; font-weight:700; color:var(--orange); background:rgba(242,153,74,0.12); border:1px solid rgba(242,153,74,0.4); border-radius:6px; padding:1px 5px; margin-left:2px; text-transform:none; letter-spacing:0;}
+  .share-btn{display:block; width:100%; margin:4px 0 14px; padding:11px; border-radius:12px; border:1px dashed var(--line); background:transparent; color:var(--blue); font-size:12.5px; font-weight:700; cursor:pointer;}
+  .app-footer a.privacy-link{color:var(--blue); display:inline-block; margin-top:3px; font-size:10.5px;}
+  .ack-overlay{position:fixed; inset:0; z-index:200; background:rgba(5,6,8,0.94); display:flex; align-items:flex-start; justify-content:center; padding:16px; overflow-y:auto;}
+  .ack-overlay.hidden{display:none;}
+  .ack-box{background:var(--panel); border:1px solid var(--yellow); border-radius:16px; padding:18px; width:100%; max-width:440px; margin:auto 0;}
+  .ack-box h3{margin:10px 0 10px; color:var(--yellow); font-size:16px; line-height:1.3;}
+  .ack-body{font-size:13px; line-height:1.5; color:var(--text);}
+  .ack-body p{margin:0 0 6px;}
+  .ack-body ul{padding-left:18px; margin:8px 0;}
+  .ack-body li{margin-bottom:6px;}
+  .ack-check{display:flex; gap:10px; align-items:flex-start; font-size:13px; margin:12px 0; line-height:1.4; cursor:pointer; color:var(--text);}
+  .ack-check input{width:22px; height:22px; flex-shrink:0; margin-top:1px;}
+  .ack-box .btn:disabled{opacity:0.45; cursor:not-allowed;}
+  .ack-langs{display:flex; flex-wrap:wrap; gap:6px;}
+  .ack-lang{background:var(--panel2); border:1px solid var(--line); color:var(--muted); border-radius:14px; padding:5px 10px; font-size:11.5px; cursor:pointer;}
+  .ack-lang.active{background:var(--blue); color:#0A0C0F; border-color:var(--blue);}
+  .ack-privacy{display:block; text-align:center; margin-top:10px; color:var(--blue); font-size:12px;}
+  @media print{
+    .navbar,.lang-selector,.share-btn,.drawer-overlay,.calc-modal-overlay,.ack-overlay,.chips,.btn{display:none !important;}
+    body,.app{background:#fff !important; color:#000 !important;}
+    .app-footer{display:block !important; color:#000 !important; font-size:11px !important; border-top:1px solid #000;}
+  }
+  .chips{flex-wrap:wrap; overflow-x:visible;}
+  .result-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .result{min-width:0;} .result .k{overflow-wrap:anywhere;}
 </style>
 </head>
 <body>
@@ -640,6 +686,17 @@
       </div>
       <div class="drawer-body" id="drawerBody"></div>
     </div>
+  </div>
+</div>
+
+<div class="ack-overlay hidden" id="ackOverlay" role="dialog" aria-modal="true" aria-labelledby="ackTitle">
+  <div class="ack-box">
+    <div class="ack-langs" id="ackLangs"></div>
+    <h3 id="ackTitle"></h3>
+    <div id="ackBody" class="ack-body"></div>
+    <label class="ack-check"><input type="checkbox" id="ackCheck" onchange="document.getElementById('ackBtn').disabled=!this.checked"> <span id="ackCheckLabel"></span></label>
+    <button class="btn" id="ackBtn" disabled onclick="acceptAck()"></button>
+    <a href="privacy.html" class="ack-privacy" id="ackPrivacy"></a>
   </div>
 </div>
 
@@ -1453,6 +1510,331 @@ hi:{
 }
 };
 
+/* ===== v1 launch fixes: extra / corrected strings (merged over I18N) ===== */
+const I18N_V1 = {
+en:{
+  beta_badge:"BETA",
+  beta_notice:"Beta tools use simplified methods and are not yet verified for lift decisions. Use for reference only and confirm with a competent person.",
+  group_core:"Core Tools", group_extras:"Extras", group_beta:"Beta Tools",
+  home_core_title:"Core tools", home_extras_title:"Extras", home_beta_title:"Beta — simplified, reference only",
+  chip_ai_parser:"Smart Parser",
+  angle_ref_label:"Sling angle measured from",
+  angle_ref_h:"Horizontal", angle_ref_v:"Vertical",
+  label_sling_angle_v:"Sling angle from vertical (°)",
+  angle_equiv_h:"= {x}° from horizontal", angle_equiv_v:"= {x}° from vertical",
+  result_angle_used:"Angle used: {h}° from horizontal = {v}° from vertical",
+  warn_angle_below30:"Angle below 30° from horizontal (over 60° from vertical) — leg tension is more than double the leg share. Not acceptable without engineering approval; use longer slings or a spreader.",
+  err_angle_too_low:"Angle below {min}° from horizontal (above {maxv}° from vertical) is blocked — leg tension would be almost 4× the leg share. Re-rig with longer slings or a spreader beam.",
+  note_single_leg:"Single vertical leg: no angle factor applied (angle not used).",
+  err_title:"Please check your inputs",
+  err_required:"{f}: please enter a number.",
+  err_int:"{f}: must be a whole number.",
+  err_gt:"{f}: must be greater than {min}.",
+  err_min:"{f}: must be at least {min}.",
+  err_lt:"{f}: must be less than {max}.",
+  err_max:"{f}: must not be more than {max}.",
+  err_pipe_wall:"Wall thickness must be less than half of the outside diameter.",
+  err_beam_geom:"Check the section: 2 × flange thickness must be less than the height, and web thickness less than flange width.",
+  err_x_range:"{f}: must be between 0 and {max} (the distance between the points).",
+  err_pe_hole:"Hole diameter must be larger than the pin diameter (the pin cannot fit).",
+  warn_pe_clearance:"Hole is more than 10% larger than the pin — the simple bearing check is not valid for this clearance.",
+  err_pe_edge:"Edge distance must be greater than half the hole diameter.",
+  err_pe_width:"Plate width must be larger than the hole diameter.",
+  err_dd:"Sheave/drum diameter must be larger than the rope diameter.",
+  err_cog_none:"Enter at least one component with a weight above 0 (no negative weights).",
+  shackle_tag_sub:"Smallest standard bow shackle with WLL ≥ {w} t (metric tonnes)",
+  shackle_units_note:"WLL in metric tonnes (t), as marked on Crosby G-2130 / Green Pin standard bow shackles = {st} US short tons. Value is per shackle. Always check the marking and certificate of the actual shackle, and derate for side loading.",
+  shackle_custom:"Above 150 t — engineered / special shackle required",
+  ai_btn_parse:"Read values from my text",
+  ai_confirm_title:"Check the values I read",
+  ai_confirm_hint:"The Smart Parser (Beta) can misread text. Correct anything that is wrong, then confirm to calculate.",
+  ai_assumed:"assumed — not found in text",
+  ai_btn_confirm:"Confirm values & calculate",
+  label_capacity_opt:"Crane rated capacity at this radius (t, optional)",
+  ai_weight_missing:"No load weight found in your text — enter it below.",
+  ai_note_multi_weight:"Several weights found — using {w} t as the load. Check this.",
+  ai_note_converted:"Weight converted to tonnes from {u}.",
+  ai_note_included:"Included angle {a}° between legs converted to {v}° from vertical.",
+  ai_note_ref_ambiguous:"Text mentions both horizontal and vertical — select the angle reference below.",
+  ai_radius_note:"Radius {r} m found — read the crane capacity for this radius from the load chart.",
+  warn_offshore:"Offshore / vessel lift: use the crane's offshore (dynamic) load chart and a project-specific DAF.",
+  ai_values_used:"Values used: {W} t, {n} leg(s), {angle}",
+  ack_title:"⚠️ Safety notice — please read",
+  ack_body:"<p>JMR Lifting Calculator gives <b>preliminary engineering estimates only</b>.</p><ul><li>It is <b>not</b> a lift plan, and it does not replace the crane's load chart, the equipment certificates or the manufacturer's data.</li><li>Every lift must be planned, checked and approved by a <b>competent person</b> (appointed person / lifting engineer) under your company procedures and local regulations.</li><li>Always verify results independently before use. Tools marked <b>Beta</b> use simplified methods.</li><li>You use the results at your own risk.</li></ul>",
+  ack_check:"I understand that results are estimates only and that a competent person must check and approve the lift plan.",
+  ack_button:"I agree — continue",
+  privacy_link:"Privacy policy",
+  btn_share:"Copy / share result",
+  copied_ok:"Copied (with disclaimer)",
+  share_extra:"Estimate only — a competent person must check and approve the lift plan before use.",
+  daf_blocked:"Hs ≥ 1.5 m: no generic DAF is given. Use a project-specific DAF from the lift study / consult the lifting engineer.",
+  warn_critical_lift:"Utilization is 90% or more — treat as a Critical Lift: written lift plan, engineered check, and second signature required.",
+  warn_overload:"Load is more than the crane's rated capacity — DO NOT LIFT.",
+  badge_overload:"OVERLOAD — DO NOT LIFT",
+  warn_wind_high:"Check the crane manufacturer's in-service wind limit — many mobile cranes must stop at about 9–13 m/s; offshore cranes have their own limits.",
+  pe_prelim_note:"Preliminary screen only: WLL used without dynamic or design factors, side load or weld check. Not a certification — a structural engineer must verify.",
+  spreader_note:"This is the bending of a beam lifted at its centre (lifting beam). A true spreader beam with angled slings is in compression — that is not checked here.",
+  beam_note:"Approximate: root radii are ignored, so rolled sections come out about 3–4% light."
+},
+pt:{
+  beta_badge:"BETA",
+  beta_notice:"As ferramentas Beta usam métodos simplificados e ainda não foram verificadas para decisões de içamento. Use apenas como referência e confirme com uma pessoa competente.",
+  group_core:"Ferramentas principais", group_extras:"Extras", group_beta:"Ferramentas Beta",
+  home_core_title:"Ferramentas principais", home_extras_title:"Extras", home_beta_title:"Beta — simplificadas, apenas referência",
+  chip_ai_parser:"Analisador Inteligente",
+  angle_ref_label:"Ângulo da cinta medido a partir da",
+  angle_ref_h:"Horizontal", angle_ref_v:"Vertical",
+  label_sling_angle_v:"Ângulo da cinta em relação à vertical (°)",
+  angle_equiv_h:"= {x}° em relação à horizontal", angle_equiv_v:"= {x}° em relação à vertical",
+  result_angle_used:"Ângulo usado: {h}° da horizontal = {v}° da vertical",
+  warn_angle_below30:"Ângulo abaixo de 30° da horizontal (mais de 60° da vertical) — a tensão na perna é mais do dobro da parcela da perna. Não aceitável sem aprovação de engenharia; use cintas mais longas ou um balancim.",
+  err_angle_too_low:"Ângulo abaixo de {min}° da horizontal (acima de {maxv}° da vertical) é bloqueado — a tensão na perna seria quase 4× a parcela. Refaça a amarração com cintas mais longas ou um balancim.",
+  note_single_leg:"Perna única vertical: nenhum fator de ângulo aplicado (ângulo não usado).",
+  err_title:"Verifique os valores introduzidos",
+  err_required:"{f}: introduza um número.",
+  err_int:"{f}: deve ser um número inteiro.",
+  err_gt:"{f}: deve ser maior que {min}.",
+  err_min:"{f}: deve ser pelo menos {min}.",
+  err_lt:"{f}: deve ser menor que {max}.",
+  err_max:"{f}: não pode ser maior que {max}.",
+  err_pipe_wall:"A espessura da parede deve ser menor que metade do diâmetro externo.",
+  err_beam_geom:"Verifique a secção: 2 × espessura do banzo deve ser menor que a altura, e a espessura da alma menor que a largura do banzo.",
+  err_x_range:"{f}: deve estar entre 0 e {max} (a distância entre os pontos).",
+  err_pe_hole:"O diâmetro do furo deve ser maior que o diâmetro do pino (o pino não cabe).",
+  warn_pe_clearance:"O furo é mais de 10% maior que o pino — a verificação simples de esmagamento não é válida para esta folga.",
+  err_pe_edge:"A distância à borda deve ser maior que metade do diâmetro do furo.",
+  err_pe_width:"A largura da chapa deve ser maior que o diâmetro do furo.",
+  err_dd:"O diâmetro da polia/tambor deve ser maior que o diâmetro do cabo.",
+  err_cog_none:"Introduza pelo menos um componente com peso acima de 0 (sem pesos negativos).",
+  shackle_tag_sub:"Menor manilha curva padrão com CMU ≥ {w} t (toneladas métricas)",
+  shackle_units_note:"CMU em toneladas métricas (t), como marcado nas manilhas curvas padrão Crosby G-2130 / Green Pin = {st} toneladas curtas americanas. Valor por manilha. Verifique sempre a marcação e o certificado da manilha real e reduza para carga lateral.",
+  shackle_custom:"Acima de 150 t — manilha especial / projetada necessária",
+  ai_btn_parse:"Ler valores do meu texto",
+  ai_confirm_title:"Verifique os valores lidos",
+  ai_confirm_hint:"O Analisador Inteligente (Beta) pode interpretar mal o texto. Corrija o que estiver errado e confirme para calcular.",
+  ai_assumed:"assumido — não encontrado no texto",
+  ai_btn_confirm:"Confirmar valores e calcular",
+  label_capacity_opt:"Capacidade nominal do guindaste neste raio (t, opcional)",
+  ai_weight_missing:"Nenhum peso de carga encontrado no texto — introduza-o abaixo.",
+  ai_note_multi_weight:"Vários pesos encontrados — a usar {w} t como carga. Verifique.",
+  ai_note_converted:"Peso convertido para toneladas a partir de {u}.",
+  ai_note_included:"Ângulo incluído de {a}° entre pernas convertido para {v}° da vertical.",
+  ai_note_ref_ambiguous:"O texto menciona horizontal e vertical — selecione a referência do ângulo abaixo.",
+  ai_radius_note:"Raio de {r} m encontrado — leia a capacidade do guindaste para este raio na tabela de carga.",
+  warn_offshore:"Içamento offshore / em navio: use a tabela de carga offshore (dinâmica) do guindaste e um DAF específico do projeto.",
+  ai_values_used:"Valores usados: {W} t, {n} perna(s), {angle}",
+  ack_title:"⚠️ Aviso de segurança — leia por favor",
+  ack_body:"<p>O JMR Lifting Calculator fornece <b>apenas estimativas preliminares de engenharia</b>.</p><ul><li><b>Não</b> é um plano de içamento e não substitui a tabela de carga do guindaste, os certificados dos equipamentos nem os dados do fabricante.</li><li>Cada içamento deve ser planejado, verificado e aprovado por uma <b>pessoa competente</b> (pessoa designada / engenheiro de içamento), conforme os procedimentos da empresa e a regulamentação local.</li><li>Verifique sempre os resultados de forma independente antes de usar. As ferramentas marcadas <b>Beta</b> usam métodos simplificados.</li><li>Utiliza os resultados por sua conta e risco.</li></ul>",
+  ack_check:"Compreendo que os resultados são apenas estimativas e que uma pessoa competente deve verificar e aprovar o plano de içamento.",
+  ack_button:"Concordo — continuar",
+  privacy_link:"Política de privacidade",
+  btn_share:"Copiar / partilhar resultado",
+  copied_ok:"Copiado (com aviso)",
+  share_extra:"Apenas estimativa — uma pessoa competente deve verificar e aprovar o plano de içamento antes do uso.",
+  daf_blocked:"Hs ≥ 1,5 m: nenhum DAF genérico é fornecido. Use um DAF específico do projeto, do estudo de içamento / consulte o engenheiro de içamento.",
+  warn_critical_lift:"A utilização é de 90% ou mais — trate como Içamento Crítico: plano de içamento escrito, verificação de engenharia e segunda assinatura são necessários.",
+  warn_overload:"A carga é maior que a capacidade nominal do guindaste — NÃO IÇAR.",
+  badge_overload:"SOBRECARGA — NÃO IÇAR",
+  warn_wind_high:"Verifique o limite de vento em serviço do fabricante do guindaste — muitos guindastes móveis devem parar a cerca de 9–13 m/s; guindastes offshore têm limites próprios.",
+  pe_prelim_note:"Apenas triagem preliminar: CMU usada sem fatores dinâmicos ou de projeto, carga lateral ou verificação de solda. Não é certificação — um engenheiro estrutural deve verificar.",
+  spreader_note:"Isto é a flexão de uma viga içada pelo centro (viga de içamento). Um balancim verdadeiro com cintas inclinadas trabalha à compressão — isso não é verificado aqui.",
+  beam_note:"Aproximado: os raios de concordância são ignorados, por isso perfis laminados ficam cerca de 3–4% mais leves."
+},
+fr:{
+  beta_badge:"BÊTA",
+  beta_notice:"Les outils Bêta utilisent des méthodes simplifiées et ne sont pas encore vérifiés pour les décisions de levage. À utiliser uniquement comme référence, à confirmer avec une personne compétente.",
+  group_core:"Outils principaux", group_extras:"Extras", group_beta:"Outils Bêta",
+  home_core_title:"Outils principaux", home_extras_title:"Extras", home_beta_title:"Bêta — simplifiés, référence uniquement",
+  chip_ai_parser:"Analyseur Intelligent",
+  angle_ref_label:"Angle d'élingue mesuré depuis",
+  angle_ref_h:"Horizontale", angle_ref_v:"Verticale",
+  label_sling_angle_v:"Angle de l'élingue par rapport à la verticale (°)",
+  angle_equiv_h:"= {x}° par rapport à l'horizontale", angle_equiv_v:"= {x}° par rapport à la verticale",
+  result_angle_used:"Angle utilisé : {h}° de l'horizontale = {v}° de la verticale",
+  warn_angle_below30:"Angle inférieur à 30° par rapport à l'horizontale (plus de 60° de la verticale) — la tension du brin dépasse le double de sa part. Inacceptable sans approbation d'ingénierie ; utilisez des élingues plus longues ou un palonnier.",
+  err_angle_too_low:"Un angle inférieur à {min}° de l'horizontale (supérieur à {maxv}° de la verticale) est bloqué — la tension du brin serait presque 4× sa part. Refaites l'élingage avec des élingues plus longues ou un palonnier.",
+  note_single_leg:"Brin unique vertical : aucun facteur d'angle appliqué (angle non utilisé).",
+  err_title:"Veuillez vérifier vos saisies",
+  err_required:"{f} : veuillez saisir un nombre.",
+  err_int:"{f} : doit être un nombre entier.",
+  err_gt:"{f} : doit être supérieur à {min}.",
+  err_min:"{f} : doit être au moins {min}.",
+  err_lt:"{f} : doit être inférieur à {max}.",
+  err_max:"{f} : ne doit pas dépasser {max}.",
+  err_pipe_wall:"L'épaisseur de paroi doit être inférieure à la moitié du diamètre extérieur.",
+  err_beam_geom:"Vérifiez la section : 2 × épaisseur d'aile doit être inférieure à la hauteur, et l'épaisseur d'âme inférieure à la largeur d'aile.",
+  err_x_range:"{f} : doit être entre 0 et {max} (la distance entre les points).",
+  err_pe_hole:"Le diamètre du trou doit être supérieur au diamètre de l'axe (l'axe ne passe pas).",
+  warn_pe_clearance:"Le trou est plus de 10 % plus grand que l'axe — la vérification simple au matage n'est pas valable pour ce jeu.",
+  err_pe_edge:"La distance au bord doit être supérieure à la moitié du diamètre du trou.",
+  err_pe_width:"La largeur de plaque doit être supérieure au diamètre du trou.",
+  err_dd:"Le diamètre de la poulie/du tambour doit être supérieur au diamètre du câble.",
+  err_cog_none:"Saisissez au moins un composant de poids supérieur à 0 (pas de poids négatifs).",
+  shackle_tag_sub:"Plus petite manille lyre standard avec CMU ≥ {w} t (tonnes métriques)",
+  shackle_units_note:"CMU en tonnes métriques (t), telle que marquée sur les manilles lyre standard Crosby G-2130 / Green Pin = {st} tonnes courtes US. Valeur par manille. Vérifiez toujours le marquage et le certificat de la manille réelle, et déclassez en cas de charge latérale.",
+  shackle_custom:"Au-delà de 150 t — manille spéciale / étudiée requise",
+  ai_btn_parse:"Lire les valeurs de mon texte",
+  ai_confirm_title:"Vérifiez les valeurs lues",
+  ai_confirm_hint:"L'Analyseur Intelligent (Bêta) peut mal lire le texte. Corrigez ce qui est faux, puis confirmez pour calculer.",
+  ai_assumed:"supposé — non trouvé dans le texte",
+  ai_btn_confirm:"Confirmer les valeurs et calculer",
+  label_capacity_opt:"Capacité nominale de la grue à ce rayon (t, optionnel)",
+  ai_weight_missing:"Aucun poids de charge trouvé dans le texte — saisissez-le ci-dessous.",
+  ai_note_multi_weight:"Plusieurs poids trouvés — {w} t utilisé comme charge. Vérifiez.",
+  ai_note_converted:"Poids converti en tonnes depuis {u}.",
+  ai_note_included:"Angle inclus de {a}° entre brins converti en {v}° par rapport à la verticale.",
+  ai_note_ref_ambiguous:"Le texte mentionne l'horizontale et la verticale — choisissez la référence d'angle ci-dessous.",
+  ai_radius_note:"Rayon de {r} m trouvé — lisez la capacité de la grue à ce rayon sur l'abaque de charge.",
+  warn_offshore:"Levage offshore / sur navire : utilisez l'abaque offshore (dynamique) de la grue et un DAF propre au projet.",
+  ai_values_used:"Valeurs utilisées : {W} t, {n} brin(s), {angle}",
+  ack_title:"⚠️ Avertissement de sécurité — à lire",
+  ack_body:"<p>JMR Lifting Calculator fournit <b>uniquement des estimations d'ingénierie préliminaires</b>.</p><ul><li>Ce <b>n'est pas</b> un plan de levage et il ne remplace ni l'abaque de charge de la grue, ni les certificats des équipements, ni les données du fabricant.</li><li>Chaque levage doit être planifié, vérifié et approuvé par une <b>personne compétente</b> (personne désignée / ingénieur levage), selon les procédures de l'entreprise et la réglementation locale.</li><li>Vérifiez toujours les résultats de façon indépendante avant usage. Les outils marqués <b>Bêta</b> utilisent des méthodes simplifiées.</li><li>Vous utilisez les résultats à vos propres risques.</li></ul>",
+  ack_check:"Je comprends que les résultats ne sont que des estimations et qu'une personne compétente doit vérifier et approuver le plan de levage.",
+  ack_button:"J'accepte — continuer",
+  privacy_link:"Politique de confidentialité",
+  btn_share:"Copier / partager le résultat",
+  copied_ok:"Copié (avec avertissement)",
+  share_extra:"Estimation uniquement — une personne compétente doit vérifier et approuver le plan de levage avant usage.",
+  daf_blocked:"Hs ≥ 1,5 m : aucun DAF générique n'est donné. Utilisez un DAF propre au projet issu de l'étude de levage / consultez l'ingénieur levage.",
+  warn_critical_lift:"L'utilisation est de 90 % ou plus — à traiter comme un Levage Critique : plan de levage écrit, vérification d'ingénierie et double signature requis.",
+  warn_overload:"La charge dépasse la capacité nominale de la grue — NE PAS LEVER.",
+  badge_overload:"SURCHARGE — NE PAS LEVER",
+  warn_wind_high:"Vérifiez la limite de vent en service du fabricant de la grue — beaucoup de grues mobiles doivent s'arrêter vers 9–13 m/s ; les grues offshore ont leurs propres limites.",
+  pe_prelim_note:"Pré-vérification uniquement : CMU utilisée sans facteurs dynamiques ou de conception, charge latérale ni vérification des soudures. Pas une certification — un ingénieur structure doit vérifier.",
+  spreader_note:"Il s'agit de la flexion d'une poutre levée en son centre (poutre de levage). Un vrai palonnier avec élingues inclinées travaille en compression — ce n'est pas vérifié ici.",
+  beam_note:"Approximatif : les congés sont ignorés, les profilés laminés sortent donc environ 3–4 % plus légers."
+},
+ta:{
+  beta_badge:"BETA",
+  beta_notice:"Beta tools எளிமைப்படுத்தப்பட்ட முறைகளைப் பயன்படுத்துகின்றன; lift முடிவுகளுக்கு இன்னும் சரிபார்க்கப்படவில்லை. Reference-க்காக மட்டும் பயன்படுத்தி, competent person-இடம் உறுதிப்படுத்துங்கள்.",
+  group_core:"முக்கிய Tools", group_extras:"கூடுதல்", group_beta:"Beta Tools",
+  home_core_title:"முக்கிய tools", home_extras_title:"கூடுதல்", home_beta_title:"Beta — எளிமைப்படுத்தியது, reference மட்டும்",
+  chip_ai_parser:"Smart Parser",
+  angle_ref_label:"Sling angle எதிலிருந்து அளக்கப்பட்டது",
+  angle_ref_h:"கிடைமட்டம் (Horizontal)", angle_ref_v:"செங்குத்து (Vertical)",
+  label_sling_angle_v:"செங்குத்திலிருந்து sling angle (°)",
+  angle_equiv_h:"= கிடைமட்டத்திலிருந்து {x}°", angle_equiv_v:"= செங்குத்திலிருந்து {x}°",
+  result_angle_used:"பயன்படுத்திய angle: கிடைமட்டத்திலிருந்து {h}° = செங்குத்திலிருந்து {v}°",
+  warn_angle_below30:"கிடைமட்டத்திலிருந்து 30°-க்கு கீழ் (செங்குத்திலிருந்து 60°-க்கு மேல்) — leg tension, leg பங்கின் இரு மடங்குக்கு மேல். Engineering approval இல்லாமல் ஏற்கக்கூடாது; நீளமான slings அல்லது spreader பயன்படுத்துங்கள்.",
+  err_angle_too_low:"கிடைமட்டத்திலிருந்து {min}°-க்கு கீழ் (செங்குத்திலிருந்து {maxv}°-க்கு மேல்) angle தடுக்கப்பட்டது — leg tension கிட்டத்தட்ட 4 மடங்கு ஆகும். நீளமான slings அல்லது spreader beam கொண்டு மீண்டும் rig செய்யுங்கள்.",
+  note_single_leg:"ஒற்றை செங்குத்து leg: angle factor பயன்படுத்தப்படவில்லை (angle தேவையில்லை).",
+  err_title:"உள்ளீடுகளை சரிபார்க்கவும்",
+  err_required:"{f}: ஒரு எண்ணை உள்ளிடவும்.",
+  err_int:"{f}: முழு எண்ணாக இருக்க வேண்டும்.",
+  err_gt:"{f}: {min}-ஐ விட அதிகமாக இருக்க வேண்டும்.",
+  err_min:"{f}: குறைந்தது {min} இருக்க வேண்டும்.",
+  err_lt:"{f}: {max}-ஐ விட குறைவாக இருக்க வேண்டும்.",
+  err_max:"{f}: {max}-ஐ தாண்டக்கூடாது.",
+  err_pipe_wall:"Wall thickness, outside diameter-இன் பாதியை விட குறைவாக இருக்க வேண்டும்.",
+  err_beam_geom:"Section-ஐ சரிபார்க்கவும்: 2 × flange thickness, height-ஐ விட குறைவாகவும், web thickness, flange width-ஐ விட குறைவாகவும் இருக்க வேண்டும்.",
+  err_x_range:"{f}: 0 முதல் {max} வரை இருக்க வேண்டும் (இரண்டு புள்ளிகளுக்கு இடையிலான தூரம்).",
+  err_pe_hole:"Hole diameter, pin diameter-ஐ விட பெரியதாக இருக்க வேண்டும் (pin நுழையாது).",
+  warn_pe_clearance:"Hole, pin-ஐ விட 10%-க்கு மேல் பெரியது — இந்த clearance-க்கு simple bearing check செல்லாது.",
+  err_pe_edge:"Edge distance, hole diameter-இன் பாதியை விட அதிகமாக இருக்க வேண்டும்.",
+  err_pe_width:"Plate width, hole diameter-ஐ விட பெரியதாக இருக்க வேண்டும்.",
+  err_dd:"Sheave/drum diameter, rope diameter-ஐ விட பெரியதாக இருக்க வேண்டும்.",
+  err_cog_none:"குறைந்தது ஒரு component-க்கு 0-க்கு மேல் weight உள்ளிடவும் (negative weight கூடாது).",
+  shackle_tag_sub:"WLL ≥ {w} t (metric tonnes) உள்ள மிகச்சிறிய standard bow shackle",
+  shackle_units_note:"WLL metric tonnes (t)-இல், Crosby G-2130 / Green Pin standard bow shackles-இல் குறிக்கப்பட்டபடி = {st} US short tons. இது ஒரு shackle-க்கான மதிப்பு. உண்மையான shackle-இன் marking மற்றும் certificate-ஐ எப்போதும் சரிபார்த்து, side loading-க்கு குறைக்கவும்.",
+  shackle_custom:"150 t-க்கு மேல் — engineered / special shackle தேவை",
+  ai_btn_parse:"என் text-இலிருந்து மதிப்புகளைப் படி",
+  ai_confirm_title:"நான் படித்த மதிப்புகளை சரிபார்க்கவும்",
+  ai_confirm_hint:"Smart Parser (Beta) text-ஐ தவறாகப் படிக்கலாம். தவறானதை திருத்தி, confirm செய்து calculate செய்யுங்கள்.",
+  ai_assumed:"அனுமானம் — text-இல் கிடைக்கவில்லை",
+  ai_btn_confirm:"மதிப்புகளை உறுதிசெய்து calculate செய்",
+  label_capacity_opt:"இந்த radius-இல் crane rated capacity (t, விருப்பம்)",
+  ai_weight_missing:"உங்கள் text-இல் load weight கிடைக்கவில்லை — கீழே உள்ளிடவும்.",
+  ai_note_multi_weight:"பல weights கிடைத்தன — {w} t-ஐ load ஆக எடுக்கிறேன். சரிபார்க்கவும்.",
+  ai_note_converted:"Weight {u}-இலிருந்து tonnes-ஆக மாற்றப்பட்டது.",
+  ai_note_included:"Legs இடையிலான included angle {a}°, செங்குத்திலிருந்து {v}° ஆக மாற்றப்பட்டது.",
+  ai_note_ref_ambiguous:"Text-இல் horizontal, vertical இரண்டும் உள்ளன — கீழே angle reference-ஐ தேர்வு செய்யுங்கள்.",
+  ai_radius_note:"Radius {r} m கிடைத்தது — இந்த radius-க்கான crane capacity-ஐ load chart-இலிருந்து படிக்கவும்.",
+  warn_offshore:"Offshore / vessel lift: crane-இன் offshore (dynamic) load chart மற்றும் project-specific DAF பயன்படுத்துங்கள்.",
+  ai_values_used:"பயன்படுத்திய மதிப்புகள்: {W} t, {n} leg(s), {angle}",
+  ack_title:"⚠️ பாதுகாப்பு அறிவிப்பு — தயவுசெய்து படிக்கவும்",
+  ack_body:"<p>JMR Lifting Calculator <b>preliminary engineering estimates மட்டுமே</b> தருகிறது.</p><ul><li>இது lift plan <b>அல்ல</b>; crane load chart, equipment certificates, manufacturer data ஆகியவற்றுக்கு மாற்றாகாது.</li><li>ஒவ்வொரு lift-ஐயும் company procedures மற்றும் உள்ளூர் விதிமுறைகளின்படி ஒரு <b>competent person</b> (appointed person / lifting engineer) plan செய்து, சரிபார்த்து, approve செய்ய வேண்டும்.</li><li>பயன்படுத்தும் முன் முடிவுகளை தனியாக சரிபார்க்கவும். <b>Beta</b> என குறிக்கப்பட்ட tools எளிமைப்படுத்தப்பட்ட முறைகளைப் பயன்படுத்துகின்றன.</li><li>முடிவுகளை உங்கள் சொந்த பொறுப்பில் பயன்படுத்துகிறீர்கள்.</li></ul>",
+  ack_check:"முடிவுகள் estimates மட்டுமே என்றும், lift plan-ஐ ஒரு competent person சரிபார்த்து approve செய்ய வேண்டும் என்றும் புரிந்துகொள்கிறேன்.",
+  ack_button:"ஒப்புக்கொள்கிறேன் — தொடர்க",
+  privacy_link:"Privacy policy",
+  btn_share:"Result-ஐ copy / share செய்",
+  copied_ok:"Copy ஆனது (disclaimer உடன்)",
+  share_extra:"Estimate மட்டும் — பயன்படுத்தும் முன் lift plan-ஐ competent person சரிபார்த்து approve செய்ய வேண்டும்.",
+  daf_blocked:"Hs ≥ 1.5 m: பொதுவான DAF தரப்படவில்லை. Lift study-இலிருந்து project-specific DAF பயன்படுத்துங்கள் / lifting engineer-ஐ அணுகுங்கள்.",
+  warn_critical_lift:"Utilization 90% அல்லது அதற்கு மேல் — Critical Lift ஆக கருதவும்: எழுதப்பட்ட lift plan, engineered check, இரண்டாவது கையொப்பம் தேவை.",
+  warn_overload:"Load, crane rated capacity-ஐ விட அதிகம் — LIFT செய்யாதீர்கள்.",
+  badge_overload:"OVERLOAD — LIFT செய்யாதீர்கள்",
+  warn_wind_high:"Crane manufacturer-இன் in-service wind limit-ஐ சரிபார்க்கவும் — பல mobile cranes சுமார் 9–13 m/s-இல் நிறுத்த வேண்டும்; offshore cranes-க்கு தனி limits உண்டு.",
+  pe_prelim_note:"Preliminary screen மட்டும்: dynamic/design factors, side load, weld check இல்லாமல் WLL பயன்படுத்தப்பட்டது. இது certification அல்ல — structural engineer சரிபார்க்க வேண்டும்.",
+  spreader_note:"இது நடுவில் தூக்கப்படும் beam-இன் bending (lifting beam). சாய்ந்த slings உள்ள உண்மையான spreader beam compression-இல் இருக்கும் — அது இங்கு சரிபார்க்கப்படவில்லை.",
+  beam_note:"தோராயம்: root radius கணக்கில் இல்லை, எனவே rolled sections சுமார் 3–4% குறைவாக வரும்."
+},
+hi:{
+  beta_badge:"BETA",
+  beta_notice:"Beta टूल्स सरलीकृत तरीकों का उपयोग करते हैं और लिफ्ट निर्णयों के लिए अभी सत्यापित नहीं हैं। केवल संदर्भ के लिए उपयोग करें और किसी सक्षम व्यक्ति से पुष्टि करें।",
+  group_core:"मुख्य टूल्स", group_extras:"अतिरिक्त", group_beta:"Beta टूल्स",
+  home_core_title:"मुख्य टूल्स", home_extras_title:"अतिरिक्त", home_beta_title:"Beta — सरलीकृत, केवल संदर्भ",
+  chip_ai_parser:"स्मार्ट पार्सर",
+  angle_ref_label:"स्लिंग एंगल किससे मापा गया",
+  angle_ref_h:"क्षैतिज (Horizontal)", angle_ref_v:"ऊर्ध्वाधर (Vertical)",
+  label_sling_angle_v:"ऊर्ध्वाधर से स्लिंग एंगल (°)",
+  angle_equiv_h:"= क्षैतिज से {x}°", angle_equiv_v:"= ऊर्ध्वाधर से {x}°",
+  result_angle_used:"प्रयुक्त एंगल: क्षैतिज से {h}° = ऊर्ध्वाधर से {v}°",
+  warn_angle_below30:"क्षैतिज से 30° से कम (ऊर्ध्वाधर से 60° से अधिक) — लेग टेंशन लेग के हिस्से के दोगुने से अधिक है। इंजीनियरिंग अनुमोदन के बिना स्वीकार्य नहीं; लंबी स्लिंग या स्प्रेडर का उपयोग करें।",
+  err_angle_too_low:"क्षैतिज से {min}° से कम (ऊर्ध्वाधर से {maxv}° से अधिक) एंगल ब्लॉक है — लेग टेंशन लगभग 4 गुना हो जाएगा। लंबी स्लिंग या स्प्रेडर बीम के साथ दोबारा रिग करें।",
+  note_single_leg:"एकल ऊर्ध्वाधर लेग: कोई एंगल फैक्टर लागू नहीं (एंगल उपयोग नहीं हुआ)।",
+  err_title:"कृपया अपने इनपुट जांचें",
+  err_required:"{f}: कृपया एक संख्या दर्ज करें।",
+  err_int:"{f}: पूर्ण संख्या होनी चाहिए।",
+  err_gt:"{f}: {min} से अधिक होना चाहिए।",
+  err_min:"{f}: कम से कम {min} होना चाहिए।",
+  err_lt:"{f}: {max} से कम होना चाहिए।",
+  err_max:"{f}: {max} से अधिक नहीं होना चाहिए।",
+  err_pipe_wall:"वॉल थिकनेस बाहरी व्यास के आधे से कम होनी चाहिए।",
+  err_beam_geom:"सेक्शन जांचें: 2 × फ्लेंज थिकनेस ऊंचाई से कम और वेब थिकनेस फ्लेंज चौड़ाई से कम होनी चाहिए।",
+  err_x_range:"{f}: 0 और {max} के बीच होना चाहिए (बिंदुओं के बीच की दूरी)।",
+  err_pe_hole:"होल का व्यास पिन के व्यास से बड़ा होना चाहिए (पिन फिट नहीं होगा)।",
+  warn_pe_clearance:"होल पिन से 10% से अधिक बड़ा है — इस क्लीयरेंस के लिए साधारण बेयरिंग चेक मान्य नहीं है।",
+  err_pe_edge:"एज डिस्टेंस होल व्यास के आधे से अधिक होनी चाहिए।",
+  err_pe_width:"प्लेट की चौड़ाई होल व्यास से अधिक होनी चाहिए।",
+  err_dd:"शीव/ड्रम व्यास रोप व्यास से बड़ा होना चाहिए।",
+  err_cog_none:"कम से कम एक कंपोनेंट का वजन 0 से अधिक दर्ज करें (नकारात्मक वजन नहीं)।",
+  shackle_tag_sub:"WLL ≥ {w} t (मीट्रिक टन) वाला सबसे छोटा स्टैंडर्ड बो शैकल",
+  shackle_units_note:"WLL मीट्रिक टन (t) में, जैसा Crosby G-2130 / Green Pin स्टैंडर्ड बो शैकल पर अंकित है = {st} US शॉर्ट टन। यह मान प्रति शैकल है। वास्तविक शैकल की मार्किंग और सर्टिफिकेट हमेशा जांचें, और साइड लोडिंग के लिए कम करें।",
+  shackle_custom:"150 t से अधिक — इंजीनियर्ड / विशेष शैकल आवश्यक",
+  ai_btn_parse:"मेरे टेक्स्ट से मान पढ़ें",
+  ai_confirm_title:"मेरे पढ़े गए मान जांचें",
+  ai_confirm_hint:"स्मार्ट पार्सर (Beta) टेक्स्ट गलत पढ़ सकता है। जो गलत हो उसे ठीक करें, फिर गणना के लिए पुष्टि करें।",
+  ai_assumed:"अनुमानित — टेक्स्ट में नहीं मिला",
+  ai_btn_confirm:"मान की पुष्टि करें और गणना करें",
+  label_capacity_opt:"इस रेडियस पर क्रेन की रेटेड क्षमता (t, वैकल्पिक)",
+  ai_weight_missing:"आपके टेक्स्ट में लोड वजन नहीं मिला — नीचे दर्ज करें।",
+  ai_note_multi_weight:"कई वजन मिले — {w} t को लोड माना गया है। इसे जांचें।",
+  ai_note_converted:"वजन {u} से टन में बदला गया।",
+  ai_note_included:"लेग्स के बीच का इनक्लूडेड एंगल {a}°, ऊर्ध्वाधर से {v}° में बदला गया।",
+  ai_note_ref_ambiguous:"टेक्स्ट में क्षैतिज और ऊर्ध्वाधर दोनों हैं — नीचे एंगल संदर्भ चुनें।",
+  ai_radius_note:"रेडियस {r} m मिला — इस रेडियस के लिए क्रेन क्षमता लोड चार्ट से पढ़ें।",
+  warn_offshore:"ऑफशोर / जहाज़ लिफ्ट: क्रेन का ऑफशोर (डायनामिक) लोड चार्ट और प्रोजेक्ट-विशिष्ट DAF उपयोग करें।",
+  ai_values_used:"प्रयुक्त मान: {W} t, {n} लेग, {angle}",
+  ack_title:"⚠️ सुरक्षा सूचना — कृपया पढ़ें",
+  ack_body:"<p>JMR Lifting Calculator <b>केवल प्रारंभिक इंजीनियरिंग अनुमान</b> देता है।</p><ul><li>यह लिफ्ट प्लान <b>नहीं</b> है, और यह क्रेन लोड चार्ट, उपकरण सर्टिफिकेट या निर्माता डेटा की जगह नहीं लेता।</li><li>हर लिफ्ट की योजना, जांच और अनुमोदन कंपनी प्रक्रियाओं और स्थानीय नियमों के अनुसार किसी <b>सक्षम व्यक्ति</b> (अपॉइंटेड पर्सन / लिफ्टिंग इंजीनियर) द्वारा होना चाहिए।</li><li>उपयोग से पहले परिणामों को हमेशा स्वतंत्र रूप से सत्यापित करें। <b>Beta</b> चिह्नित टूल्स सरलीकृत तरीकों का उपयोग करते हैं।</li><li>आप परिणामों का उपयोग अपने जोखिम पर करते हैं।</li></ul>",
+  ack_check:"मैं समझता/समझती हूं कि परिणाम केवल अनुमान हैं और लिफ्ट प्लान की जांच और अनुमोदन किसी सक्षम व्यक्ति को करना होगा।",
+  ack_button:"मैं सहमत हूं — जारी रखें",
+  privacy_link:"गोपनीयता नीति",
+  btn_share:"परिणाम कॉपी / शेयर करें",
+  copied_ok:"कॉपी हुआ (अस्वीकरण सहित)",
+  share_extra:"केवल अनुमान — उपयोग से पहले किसी सक्षम व्यक्ति को लिफ्ट प्लान की जांच और अनुमोदन करना होगा।",
+  daf_blocked:"Hs ≥ 1.5 m: कोई सामान्य DAF नहीं दिया गया। लिफ्ट स्टडी से प्रोजेक्ट-विशिष्ट DAF उपयोग करें / लिफ्टिंग इंजीनियर से परामर्श करें।",
+  warn_critical_lift:"उपयोग 90% या अधिक है — क्रिटिकल लिफ्ट मानें: लिखित लिफ्ट प्लान, इंजीनियर्ड जांच और दूसरा हस्ताक्षर आवश्यक।",
+  warn_overload:"लोड क्रेन की रेटेड क्षमता से अधिक है — लिफ्ट न करें।",
+  badge_overload:"ओवरलोड — लिफ्ट न करें",
+  warn_wind_high:"क्रेन निर्माता की इन-सर्विस विंड लिमिट जांचें — कई मोबाइल क्रेनें लगभग 9–13 m/s पर रुकनी चाहिए; ऑफशोर क्रेनों की अपनी सीमाएं होती हैं।",
+  pe_prelim_note:"केवल प्रारंभिक जांच: WLL बिना डायनामिक या डिज़ाइन फैक्टर, साइड लोड या वेल्ड जांच के उपयोग हुआ। यह सर्टिफिकेशन नहीं है — स्ट्रक्चरल इंजीनियर को सत्यापित करना होगा।",
+  spreader_note:"यह केंद्र से उठाई गई बीम (लिफ्टिंग बीम) की बेंडिंग है। झुकी स्लिंग वाली असली स्प्रेडर बीम कम्प्रेशन में होती है — वह यहां जांचा नहीं गया है।",
+  beam_note:"अनुमानित: रूट रेडियस शामिल नहीं, इसलिए रोल्ड सेक्शन लगभग 3–4% हल्के आते हैं।"
+}
+};
+for(const l in I18N_V1){ Object.assign(I18N[l], I18N_V1[l]); }
+
 function t(key, vars){
   let str = (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   if(vars){ for(const k in vars){ str = str.split('{'+k+'}').join(vars[k]); } }
@@ -1467,6 +1849,9 @@ const MATERIALS = [
   {id:'stainless', density:8000, labelKey:'mat_stainless'},
 ];
 
+/* Standard bow shackle WLL table. Values are METRIC TONNES (t) exactly as published and
+   marked for Crosby G-2130 and Green Pin standard bow shackles (6:1 design factor). */
+const SHORT_TON_PER_TONNE = 1.10231;
 const SHACKLES = [
   {wll:1.0, size:'3/8" (10mm)'},
   {wll:2.0, size:'1/2" (13mm)'},
@@ -1487,11 +1872,174 @@ const SHACKLES = [
   {wll:120, size:'3-1/2" (89mm)'},
   {wll:150, size:'4" (102mm)'},
 ];
+// Conservative: the first shackle whose metric WLL is >= the required load (no rounding down).
 function pickShackle(tonneNeeded){
   for(const s of SHACKLES){ if(s.wll >= tonneNeeded) return s; }
-  return {wll:'>150', size:'Engineered / custom shackle required'};
+  return {wll:null, size:t('shackle_custom')};
 }
-function angleFactor(deg){ return 1/Math.sin(deg*Math.PI/180); }
+function shortTons(tonnes){ return (tonnes*SHORT_TON_PER_TONNE).toFixed(2); }
+
+/* ---------- Sling angle (single source of truth for every tool) ---------- */
+const ANGLE_MIN_H = 15;        // below this angle from horizontal the calculation is blocked
+const MAX_T = 5000;            // sane upper limit for a load in tonnes
+function toHorizAngle(a, ref){ return ref==='v' ? 90 - a : a; }
+function angleFactor(degFromHorizontal){ return 1/Math.sin(degFromHorizontal*Math.PI/180); }
+// W in t, n legs (1-4), a = angle as entered, ref = 'h' (from horizontal) | 'v' (from vertical)
+function slingCalc(W, n, a, ref){
+  if(n===1) return {single:true, factor:1, tension:W, tensionCons:W, h:90, v:0};
+  const h = toHorizAngle(a, ref);
+  const factor = angleFactor(h);
+  const consN = n===4 ? 3 : n;
+  return {single:false, factor, tension:(W/n)*factor, tensionCons:(W/consN)*factor, h, v:90-h};
+}
+function angleChecks(v, h, warns){
+  if(h < ANGLE_MIN_H) v.errs.push(t('err_angle_too_low',{min:ANGLE_MIN_H, maxv:90-ANGLE_MIN_H}));
+  else if(h < 30) warns.push(t('warn_angle_below30'));
+  else if(h < 45) warns.push(t('warn_angle_below45'));
+}
+function fmtDeg(x){ return String(Math.round(x*10)/10); }
+function angleLabelText(){ return state.angleRef==='v' ? t('label_sling_angle_v') : t('label_sling_angle'); }
+function angleDiagramSVG(ref){
+  const arc = ref==='v'
+    ? `<line x1="75" y1="8" x2="75" y2="48" stroke="#FFC93C" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M75,26 A18,18 0 0,0 87.4,21" fill="none" stroke="#FFC93C" stroke-width="2"/><text x="80" y="38" font-size="10" fill="#FFC93C">θ</text>`
+    : `<line x1="72" y1="50" x2="120" y2="50" stroke="#FFC93C" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M97,50 A18,18 0 0,1 102.6,37" fill="none" stroke="#FFC93C" stroke-width="2"/><text x="88" y="47" font-size="10" fill="#FFC93C">θ</text>`;
+  return `<svg viewBox="0 0 150 70" width="150" height="70" aria-hidden="true">
+    <circle cx="75" cy="7" r="3.5" fill="none" stroke="#8B94A3" stroke-width="1.5"/>
+    <line x1="75" y1="8" x2="35" y2="50" stroke="#57B3C9" stroke-width="2"/>
+    <line x1="75" y1="8" x2="115" y2="50" stroke="#57B3C9" stroke-width="2"/>
+    <rect x="25" y="50" width="100" height="16" rx="2" fill="#2C3440" stroke="#8B94A3"/>
+    ${arc}</svg>`;
+}
+function angleRefHTML(assumedFlag){
+  const r = state.angleRef;
+  return `<div class="field angle-ref-field"><label>${t('angle_ref_label')} ${assumedFlag||''}</label>
+    <div class="angle-ref-row">
+      <div class="seg" role="group" aria-label="${t('angle_ref_label')}">
+        <button type="button" class="seg-btn ${r==='h'?'active':''}" data-ref="h" onclick="setAngleRef('h')">${t('angle_ref_h')}</button>
+        <button type="button" class="seg-btn ${r==='v'?'active':''}" data-ref="v" onclick="setAngleRef('v')">${t('angle_ref_v')}</button>
+      </div>
+      <div class="angle-diagram" id="angleDiagram">${angleDiagramSVG(r)}</div>
+    </div></div>`;
+}
+function angleInputHTML(id, value, assumedFlag){
+  return `<div class="field"><label><span id="angleLabel">${angleLabelText()}</span> ${assumedFlag||''}</label>
+    <input type="number" inputmode="decimal" id="${id}" data-angle="1" value="${value}" oninput="updateAngleEquiv()">
+    <div class="hint angle-equiv" id="angleEquiv"></div></div>`;
+}
+function setAngleRef(r){
+  state.angleRef = r;
+  document.querySelectorAll('.seg-btn[data-ref]').forEach(b=>b.classList.toggle('active', b.dataset.ref===r));
+  const d=document.getElementById('angleDiagram'); if(d) d.innerHTML = angleDiagramSVG(r);
+  const l=document.getElementById('angleLabel'); if(l) l.textContent = angleLabelText();
+  updateAngleEquiv();
+}
+function updateAngleEquiv(){
+  const inp=document.querySelector('[data-angle]'); const eq=document.getElementById('angleEquiv');
+  if(!inp||!eq) return;
+  const a=parseFloat(inp.value);
+  if(!isFinite(a) || a<=0 || a>=90){ eq.textContent=''; return; }
+  eq.textContent = state.angleRef==='v' ? t('angle_equiv_h',{x:fmtDeg(90-a)}) : t('angle_equiv_v',{x:fmtDeg(90-a)});
+}
+
+/* ---------- Input validation ---------- */
+function fieldLabel(id){
+  const el=document.getElementById(id); if(!el) return id;
+  const f=el.closest('.field'); const l=f && f.querySelector('label');
+  if(l){ const c=l.cloneNode(true); c.querySelectorAll('.assumed').forEach(x=>x.remove()); return c.textContent.trim(); }
+  return el.getAttribute('aria-label') || id;
+}
+function V(){
+  document.querySelectorAll('#content input.invalid').forEach(el=>el.classList.remove('invalid'));
+  const errs=[];
+  const bad=(id)=>{ const el=document.getElementById(id); if(el) el.classList.add('invalid'); };
+  return {
+    errs,
+    num(id, o={}){
+      const el=document.getElementById(id);
+      const raw = el ? String(el.value).trim() : '';
+      const f = fieldLabel(id);
+      if(raw===''){ if(o.optional) return null; errs.push(t('err_required',{f})); bad(id); return NaN; }
+      const v = Number(raw);
+      if(!isFinite(v)){ errs.push(t('err_required',{f})); bad(id); return NaN; }
+      const n0 = errs.length;
+      if(o.int && !Number.isInteger(v)) errs.push(t('err_int',{f}));
+      if(o.gt!==undefined && !(v>o.gt)) errs.push(t('err_gt',{f, min:o.gt}));
+      if(o.min!==undefined && v<o.min) errs.push(t('err_min',{f, min:o.min}));
+      if(o.lt!==undefined && !(v<o.lt)) errs.push(t('err_lt',{f, max:o.lt}));
+      if(o.max!==undefined && v>o.max) errs.push(t('err_max',{f, max:o.max}));
+      if(errs.length>n0) bad(id);
+      return v;
+    },
+    check(cond, msg, ids){ if(!cond){ errs.push(msg); (ids||[]).forEach(bad); } },
+    ok(){ return errs.length===0; },
+    show(outId){
+      if(!errs.length) return false;
+      const o=document.getElementById(outId);
+      if(o) o.innerHTML = errorCard(errs);
+      return true;
+    }
+  };
+}
+function errorCard(errs){
+  return `<div class="card err-card" role="alert"><h3>⛔ ${t('err_title')}</h3><ul class="warn-list err-list">${errs.map(e=>`<li>${e}</li>`).join('')}</ul></div>`;
+}
+function warnList(arr){ return arr.length ? `<ul class="warn-list">${arr.map(w=>`<li>${w}</li>`).join('')}</ul>` : ''; }
+
+/* ---------- Result output + copy / share with disclaimer ---------- */
+function out(id, html){
+  const el=document.getElementById(id); if(!el) return;
+  el.innerHTML = html ? `<div class="result-wrap">${html}<button type="button" class="share-btn" onclick="shareResult(this)">📋 ${t('btn_share')}</button></div>` : '';
+}
+function disclaimerText(){ return '⚠️ ' + t('footer_disclaimer') + '\n' + t('share_extra'); }
+function resultText(wrap){
+  const lines=[];
+  wrap.querySelectorAll('.tagcard').forEach(tc=>{ lines.push([...tc.querySelectorAll('.n,.u,.t1,.t2')].map(e=>e.textContent.trim()).filter(Boolean).join(' · ')); });
+  wrap.querySelectorAll('.result, .lift-card').forEach(r=>{
+    const k=r.querySelector('.k,.lift-card-label'); const v=r.querySelector('.v,.lift-card-value');
+    if(k&&v) lines.push(k.textContent.trim()+': '+v.textContent.trim().replace(/\s+/g,' '));
+  });
+  wrap.querySelectorAll('li').forEach(li=>lines.push('- '+li.textContent.trim()));
+  wrap.querySelectorAll('.hint').forEach(h=>lines.push(h.textContent.trim()));
+  return lines.join('\n');
+}
+function shareResult(btn){
+  const wrap=btn.closest('.result-wrap'); if(!wrap) return;
+  const active=document.querySelector('#content .chip.active');
+  const title = active ? active.textContent.trim() : document.getElementById('screenTitle').textContent.trim();
+  const inputs=[...document.querySelectorAll('#content .card .field')].map(f=>{
+    if(f.closest('.result-wrap')) return null;
+    const l=f.querySelector('label'); const i=f.querySelector('input,select');
+    if(!l||!i) return null;
+    const val = i.tagName==='SELECT' ? i.options[i.selectedIndex].text : i.value;
+    return l.textContent.trim()+': '+val;
+  }).filter(Boolean);
+  if(document.querySelector('#content .seg-btn.active')) inputs.push(t('angle_ref_label')+': '+document.querySelector('#content .seg-btn.active').textContent.trim());
+  const text = `JMR Lifting Calculator — ${title}\n\n${inputs.join('\n')}\n\n${resultText(wrap)}\n\n${disclaimerText()}`;
+  window._lastShareText = text;
+  if(navigator.share){ navigator.share({title:'JMR Lifting Calculator', text}).catch(()=>copyText(text, btn)); }
+  else copyText(text, btn);
+}
+function copyText(text, btn){
+  const done=()=>{ if(btn){ const o=btn.innerHTML; btn.innerHTML='✅ '+t('copied_ok'); setTimeout(()=>{btn.innerHTML=o;},1800);} };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done)); }
+  else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done();
+}
+// Any text the user copies from the app carries the disclaimer.
+document.addEventListener('copy', (e)=>{
+  const sel = String(window.getSelection ? window.getSelection() : '');
+  if(!sel.trim() || !e.clipboardData) return;
+  if(sel.indexOf(t('footer_disclaimer'))!==-1) return;
+  e.clipboardData.setData('text/plain', sel + '\n\n' + disclaimerText());
+  e.preventDefault();
+});
+
+/* ---------- Local storage (acknowledgement + language only) ---------- */
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 const STANDARD_SLING_STEPS = [1,2,3,4,5,6,8,10,12,15,20,25,30,35,40,50,60,80,100];
 function roundUpStandard(value){
   for(const s of STANDARD_SLING_STEPS){ if(value <= s) return s; }
@@ -1499,6 +2047,7 @@ function roundUpStandard(value){
 }
 function liftCategory(utilPct){
   if(utilPct === null) return null;
+  if(utilPct > 100) return {label:t('badge_overload'), cls:'critical'};
   if(utilPct < 70) return {label:t('badge_routine'), cls:'routine'};
   if(utilPct < 90) return {label:t('badge_engineered'), cls:'engineered'};
   return {label:t('badge_critical'), cls:'critical'};
@@ -1530,47 +2079,39 @@ function gaugeArcSVG(pct, hasData){
   </svg>`;
 }
 
-let state = { tab:'ai', lang:'en', sub:{ rigging:'sling', steel:'pipe', offshore:'wind', more:'multicrane' } };
+let state = { tab:'home', lang:'en', angleRef:'h', sub:{ core:'sling', extras:'roundbar', beta:'multicrane' } };
+(function(){ const l=lsGet('jmr_lang'); if(l && I18N[l]) state.lang=l; })();
 
-function TABS(){ return [
-  {id:'ai', ic:'🤖', label:t('nav_ai')},
-  {id:'rigging', ic:'🔗', label:t('nav_rigging')},
-  {id:'steel', ic:'🧱', label:t('nav_steel')},
-  {id:'offshore', ic:'⚓', label:t('nav_offshore')},
-  {id:'more', ic:'📋', label:t('nav_more')},
-]; }
-
-function RIGGING_SUBS(){ return [
-  {id:'sling', label:t('chip_sling')},
-  {id:'shackle', label:t('chip_shackle')},
-  {id:'crane', label:t('chip_crane')},
-  {id:'cog', label:t('chip_cog')},
-]; }
-function STEEL_SUBS(){ return [
-  {id:'pipe', label:t('chip_pipe')},
-  {id:'plate', label:t('chip_plate')},
-  {id:'roundbar', label:t('chip_roundbar')},
-  {id:'beam', label:t('chip_beam')},
-]; }
-function OFFSHORE_SUBS(){ return [
-  {id:'wind', label:t('chip_wind')},
-  {id:'daf', label:t('chip_daf')},
-  {id:'gbp', label:t('chip_gbp')},
-]; }
-function MORE_SUBS(){ return [
-  {id:'multicrane', label:t('chip_multicrane')},
-  {id:'tailing', label:t('chip_tailing')},
-  {id:'spreader', label:t('chip_spreader')},
-  {id:'padeye', label:t('chip_padeye')},
-  {id:'ddratio', label:t('chip_ddratio')},
-  {id:'slinglength', label:t('chip_slinglength')},
-  {id:'boomclear', label:t('chip_boomclear')},
-  {id:'turnmoment', label:t('chip_turnmoment')},
-  {id:'loaddist', label:t('chip_loaddist')},
-  {id:'cogwizard', label:t('chip_cogwizard')},
-  {id:'unitconv', label:t('chip_unitconv')},
-  {id:'standards', label:t('chip_standards')},
-]; }
+/* Tool registry. group: core = launch tools, extras = low-risk utilities, beta = simplified methods.
+   Tailing/upending is intentionally not registered (hidden until its method is corrected). */
+const GROUPS = ['core','extras','beta'];
+const TOOLS = {
+  sling:       {label:'chip_sling',       icon:'🔗', group:'core',   form:slingForm},
+  slinglength: {label:'chip_slinglength', icon:'📏', group:'core',   form:slingLengthForm},
+  shackle:     {label:'chip_shackle',     icon:'⛓️', group:'core',   form:shackleForm},
+  crane:       {label:'chip_crane',       icon:'🏗️', group:'core',   form:craneForm},
+  cog:         {label:'chip_cog',         icon:'🎯', group:'core',   form:cogForm},
+  loaddist:    {label:'chip_loaddist',    icon:'⚖️', group:'core',   form:loadDistForm},
+  pipe:        {label:'chip_pipe',        icon:'🛢️', group:'core',   form:pipeForm},
+  plate:       {label:'chip_plate',       icon:'▭',  group:'core',   form:plateForm},
+  roundbar:    {label:'chip_roundbar',    icon:'⚫', group:'extras', form:roundBarForm},
+  unitconv:    {label:'chip_unitconv',    icon:'🔁', group:'extras', form:unitConvForm},
+  cogwizard:   {label:'chip_cogwizard',   icon:'⚖',  group:'extras', form:cogWizardForm},
+  standards:   {label:'chip_standards',   icon:'📚', group:'extras', form:standardsRefForm},
+  multicrane:  {label:'chip_multicrane',  icon:'🏗️', group:'beta',   form:multiCraneForm},
+  padeye:      {label:'chip_padeye',      icon:'🔩', group:'beta',   form:padeyeForm},
+  spreader:    {label:'chip_spreader',    icon:'📐', group:'beta',   form:spreaderForm},
+  beam:        {label:'chip_beam',        icon:'🧱', group:'beta',   form:beamForm},
+  wind:        {label:'chip_wind',        icon:'💨', group:'beta',   form:windForm},
+  daf:         {label:'chip_daf',         icon:'🌊', group:'beta',   form:dafForm},
+  gbp:         {label:'chip_gbp',         icon:'⬇️', group:'beta',   form:gbpForm},
+  ddratio:     {label:'chip_ddratio',     icon:'🧵', group:'beta',   form:ddRatioForm},
+  boomclear:   {label:'chip_boomclear',   icon:'↗️', group:'beta',   form:boomClearForm},
+  turnmoment:  {label:'chip_turnmoment',  icon:'🔄', group:'beta',   form:turnMomentForm},
+};
+function toolsIn(g){ return Object.keys(TOOLS).filter(id=>TOOLS[id].group===g); }
+function groupTitle(g){ return t('group_'+g); }
+function betaBadge(){ return `<span class="beta-badge">${t('beta_badge')}</span>`; }
 
 let langMenuOpen = false;
 function renderLangMenu(){
@@ -1596,27 +2137,38 @@ function selectLang(id){
 }
 function setLang(id){
   state.lang = id;
+  lsSet('jmr_lang', id);
+  document.documentElement.lang = id;
   renderLangMenu();
   document.getElementById('brandSub').textContent = t('brand_sub');
   renderNav();
   setScreenTitle();
   render();
   renderFooter();
+  renderAck();
 }
 function renderFooter(){
   const el = document.getElementById('appFooter');
-  if(el) el.textContent = '⚠️ ' + t('footer_disclaimer');
+  if(!el) return;
+  el.innerHTML = '';
+  const txt = document.createElement('div');
+  txt.textContent = '⚠️ ' + t('footer_disclaimer');
+  const a = document.createElement('a');
+  a.href = 'privacy.html'; a.className = 'privacy-link'; a.textContent = t('privacy_link');
+  el.appendChild(txt); el.appendChild(a);
 }
+const SCREEN_ORDER = ['home','core','extras','beta','ai'];
 function setScreenTitle(){
-  const titles = {ai:t('screen_ai'), rigging:t('screen_rigging'), steel:t('screen_steel'), offshore:t('screen_offshore'), more:t('screen_more')};
-  const idx = TABS().findIndex(x=>x.id===state.tab);
-  document.getElementById('screenTitle').innerHTML = `<span>${titles[state.tab]}</span><span class="num">${String(idx+1).padStart(2,'0')}</span>`;
+  const titles = {home:t('nav_home'), core:groupTitle('core'), extras:groupTitle('extras'), beta:groupTitle('beta'), ai:t('screen_ai')};
+  const idx = SCREEN_ORDER.indexOf(state.tab);
+  const beta = (state.tab==='beta' || state.tab==='ai') ? ' '+betaBadge() : '';
+  document.getElementById('screenTitle').innerHTML = `<span>${titles[state.tab]}${beta}</span><span class="num">${String(idx+1).padStart(2,'0')}</span>`;
 }
 
 function renderNav(){
   const nav = document.getElementById('navbar');
   nav.innerHTML = `
-    <button class="navbtn ${state.tab==='ai'?'active':''}" onclick="setTab('ai')" aria-label="${t('nav_home')}">
+    <button class="navbtn ${state.tab==='home'?'active':''}" onclick="setTab('home')" aria-label="${t('nav_home')}">
       <span class="ic">${ICONS.home}</span><span>${t('nav_home')}</span>
     </button>
     <button class="navbtn" onclick="openDrawer()" aria-label="${t('nav_more_calc')}" aria-haspopup="true">
@@ -1628,16 +2180,96 @@ function setTab(id){
   setScreenTitle();
   renderNav();
   render();
+  if(id==='ai') runAI();
 }
 function setSub(group, id){ state.sub[group] = id; render(); }
+function openTool(id){
+  if(id==='ai'){ setTab('ai'); window.scrollTo(0,0); return; }
+  const g = TOOLS[id].group;
+  state.sub[g] = id;
+  setTab(g);
+  window.scrollTo(0,0);
+}
 
 function render(){
   const c = document.getElementById('content');
-  if(state.tab==='ai') c.innerHTML = viewAI();
-  else if(state.tab==='rigging') c.innerHTML = viewRigging();
-  else if(state.tab==='steel') c.innerHTML = viewSteel();
-  else if(state.tab==='offshore') c.innerHTML = viewOffshore();
-  else if(state.tab==='more') c.innerHTML = viewMore();
+  if(state.tab==='home') c.innerHTML = viewHome();
+  else if(state.tab==='ai') c.innerHTML = viewAI();
+  else c.innerHTML = viewGroup(state.tab);
+  updateAngleEquiv();
+}
+
+function viewGroup(g){
+  const ids = toolsIn(g);
+  if(!ids.includes(state.sub[g])) state.sub[g] = ids[0];
+  const cur = state.sub[g];
+  let chips = ids.map(id => `<div class="chip ${cur===id?'active':''}" onclick="setSub('${g}','${id}')" role="button" tabindex="0">${t(TOOLS[id].label)}</div>`).join('');
+  if(g==='beta') chips = `<div class="chip" onclick="openTool('ai')" role="button" tabindex="0">${t('chip_ai_parser')}</div>` + chips;
+  const notice = g==='beta' ? `<div class="beta-notice">${betaBadge()} ${t('beta_notice')}</div>` : '';
+  return `<div class="chips chips-wrap">${chips}</div>${notice}${TOOLS[cur].form()}`;
+}
+
+function viewHome(){
+  const tile = (id) => {
+    const isAi = id==='ai';
+    const label = isAi ? t('chip_ai_parser') : t(TOOLS[id].label);
+    const icon = isAi ? '✨' : TOOLS[id].icon;
+    const beta = isAi || TOOLS[id].group==='beta';
+    return `<div class="tool-tile ${beta?'is-beta':''}" onclick="openTool('${id}')" role="button" tabindex="0"><span class="tt-icon">${icon}</span><span class="tt-label">${label}</span>${beta?betaBadge():''}</div>`;
+  };
+  return `
+  <div class="feature-row">
+    <div class="feature-card fc-ai" onclick="openTool('ai')" role="button" tabindex="0" aria-label="${t('screen_ai')}">
+      <span class="feature-badge fb-ai">✨ ${t('feature_ai_badge')} · ${t('beta_badge')}</span>
+      <div class="feature-icon">${ICONS.aiChip}</div>
+      <div class="feature-title">${t('screen_ai')}</div>
+      <div class="feature-desc">${t('feature_ai_desc')}</div>
+      <div class="feature-arrow fa-ai">→</div>
+    </div>
+    <div class="feature-card fc-sci" onclick="openCalcModal()" role="button" tabindex="0" aria-label="${t('btn_scientific_calc')}">
+      <span class="feature-badge fb-sci">🔧 ${t('feature_sci_badge')}</span>
+      <div class="feature-icon">${ICONS.sciCalc}</div>
+      <div class="feature-title">${t('btn_scientific_calc')}</div>
+      <div class="feature-desc">${t('feature_sci_desc')}</div>
+      <div class="feature-arrow fa-sci">→</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>${t('home_core_title')}</h3>
+    <div class="tool-grid">${toolsIn('core').map(tile).join('')}</div>
+  </div>
+  <div class="card">
+    <h3>${t('home_extras_title')}</h3>
+    <div class="tool-grid">${toolsIn('extras').map(tile).join('')}</div>
+  </div>
+  <div class="card">
+    <h3>${t('home_beta_title')}</h3>
+    <div class="hint" style="margin:-4px 0 10px;">${t('beta_notice')}</div>
+    <div class="tool-grid">${['ai', ...toolsIn('beta')].map(tile).join('')}</div>
+  </div>`;
+}
+
+/* ---------- First-launch safety acknowledgement ---------- */
+const ACK_KEY = 'jmr_ack_v1';
+function ackNeeded(){ return lsGet(ACK_KEY) !== '1'; }
+function renderAck(){
+  const ov=document.getElementById('ackOverlay'); if(!ov) return;
+  document.getElementById('ackLangs').innerHTML = LANGS.map(l=>`<button type="button" class="ack-lang ${state.lang===l.id?'active':''}" onclick="setLang('${l.id}')">${l.native}</button>`).join('');
+  document.getElementById('ackTitle').textContent = t('ack_title');
+  document.getElementById('ackBody').innerHTML = t('ack_body');
+  document.getElementById('ackCheckLabel').textContent = t('ack_check');
+  document.getElementById('ackBtn').textContent = t('ack_button');
+  const p=document.getElementById('ackPrivacy'); p.textContent = t('privacy_link');
+}
+function showAckIfNeeded(){
+  const ov=document.getElementById('ackOverlay'); if(!ov) return;
+  if(ackNeeded()){ renderAck(); ov.classList.remove('hidden'); }
+  else ov.classList.add('hidden');
+}
+function acceptAck(){
+  if(!document.getElementById('ackCheck').checked) return;
+  lsSet(ACK_KEY, '1');
+  document.getElementById('ackOverlay').classList.add('hidden');
 }
 
 /* ============================= QUICK CALCULATOR (first page) ============================= */
@@ -1662,7 +2294,7 @@ function calcWidgetHTML(){
     ${kb("calcFn('Math.PI')","Pi","π","fn")}
     ${kb("calcInput('(')","Open parenthesis","(","fn")}
     ${kb("calcInput(')')","Close parenthesis",")","fn")}
-    ${kb("calcFn('Math.pow(')","Power","xʸ","fn")}
+    ${kb("calcInput('^')","Power","xʸ","fn")}
     ${kb("calcFn('Math.E')","Euler's number","e","fn")}
   </div>
   <div class="calc-grid">
@@ -1729,8 +2361,15 @@ function calcEquals(){
   try{
     let expr = calcState.display;
     expr = expr.replace(/(\d+(\.\d+)?)%/g, '($1/100)');
+    expr = expr.replace(/\^/g, '**');
+    // implicit multiplication: 2(3) -> 2*(3), )( -> )*(, 2π -> 2*Math.PI (not inside names like log10)
+    expr = expr.replace(/\)\s*(?=[\(A-Za-z0-9])/g, ')*');
+    expr = expr.replace(/(^|[^A-Za-z0-9_.])(\d+(?:\.\d+)?)(?=\s*[\(A-Za-z])/g, '$1$2*');
     const allowed = /^[0-9+\-*/.() a-zA-Z]*$/;
     if(!allowed.test(expr)) throw new Error('invalid characters');
+    // only these names may appear
+    const rest = expr.replace(/Math\.(sqrt|log10|log|PI|E)\b|\b(sinD|cosD|tanD)\b/g, '');
+    if(/[A-Za-z]/.test(rest)) throw new Error('invalid name');
     const result = Function('"use strict"; return (' + expr + ')')();
     if(typeof result !== 'number' || !isFinite(result)) throw new Error('bad result');
     calcState.display = String(Math.round(result*1e10)/1e10);
@@ -1774,26 +2413,11 @@ function updateCharCounter(){
 
 function viewAI(){
   return `
-  <div class="feature-row">
-    <div class="feature-card fc-ai" onclick="setTab('ai')" role="button" tabindex="0" aria-label="${t('screen_ai')}">
-      <span class="feature-badge fb-ai">✨ ${t('feature_ai_badge')}</span>
-      <div class="feature-icon">${ICONS.aiChip}</div>
-      <div class="feature-title">${t('screen_ai')}</div>
-      <div class="feature-desc">${t('feature_ai_desc')}</div>
-      <div class="feature-arrow fa-ai">→</div>
-    </div>
-    <div class="feature-card fc-sci" onclick="openCalcModal()" role="button" tabindex="0" aria-label="${t('btn_scientific_calc')}">
-      <span class="feature-badge fb-sci">🔧 ${t('feature_sci_badge')}</span>
-      <div class="feature-icon">${ICONS.sciCalc}</div>
-      <div class="feature-title">${t('btn_scientific_calc')}</div>
-      <div class="feature-desc">${t('feature_sci_desc')}</div>
-      <div class="feature-arrow fa-sci">→</div>
-    </div>
-  </div>
+  <div class="beta-notice">${betaBadge()} ${t('beta_notice')}</div>
   <div class="card">
     <div class="ai-card-header">
       <div>
-        <h3 style="margin-bottom:0;">${t('ai_card_title')}</h3>
+        <h3 style="margin-bottom:0;">${t('ai_card_title')} ${betaBadge()}</h3>
       </div>
       <button class="example-btn" onclick="toggleExampleMenu()" aria-label="${t('ai_examples_label')}" aria-haspopup="true">💡 ${t('ai_examples_label')} ▾</button>
     </div>
@@ -1807,25 +2431,100 @@ function viewAI(){
         <span class="char-counter" id="aiCharCount">${t('ai_default_text').length} / 300</span>
       </div>
     </div>
-    <button class="btn gradient" onclick="runAI()" aria-label="${t('ai_button')}">✨ ${t('ai_button')}</button>
+    <button class="btn gradient" onclick="runAI()" aria-label="${t('ai_btn_parse')}">🔎 ${t('ai_btn_parse')}</button>
     <div class="hint">${t('ai_hint')}</div>
   </div>
   <div id="aiResult"></div>
   `;
 }
 
+/* ---------- Smart Parser (Beta): regex reader, every value is confirmed by the user ---------- */
+const P_LETTER = 'a-z\\u00C0-\\u024F\\u0900-\\u097F\\u0B80-\\u0BFF';
+const P_NUM = '(\\d+(?:[.,]\\d+)?)';
+const P_WEIGHT_RE = new RegExp(P_NUM+'\\s*-?\\s*(metric\\s*tons?|tonnes?|tons?|toneladas?|mt|te|t|kgs?|kilos?|lbs?|டன்|டன|टन)(?!['+P_LETTER+'])','g');
+// group 1 = strong capacity words, group 2 = crane words (weak capacity), group 3 = load words
+const P_KW_RE = /(load\s*chart|capacity|capacidade|capacit[ée]|rated|swl|nominal|கெப்பாசிட்டி|கொள்ளளவு|திறன்|क्षमता|कैपेसिटी)|(crane|guindaste|grua|grue|கிரேன்|क्रेन)|(payload|load|weight|lift|cargo|carga|peso|içamento|icamento|charge|poids|levage|லோட்|எடை|பாரம்|லிஃப்ட்|लोड|वजन|भार|लिफ्ट)/g;
+const P_BOUNDARY_RE = /[;\n]|,(?!\d)|\.(?=\s)/g;
+function pNum(s){
+  if(s.indexOf(',')!==-1){ const parts=s.split(','); return parseFloat(parts[1].length===3 ? parts.join('') : parts.join('.')); }
+  return parseFloat(s);
+}
 function parseAI(text){
-  const tt = text.toLowerCase();
-  const num = (re) => { const m = tt.match(re); return m ? parseFloat(m[1]) : null; };
+  const s = ' ' + String(text||'').toLowerCase().replace(/\s+/g,' ') + ' ';
+  const notes = [];
+  const bounds = []; let bm; P_BOUNDARY_RE.lastIndex=0;
+  while((bm = P_BOUNDARY_RE.exec(s))) bounds.push(bm.index);
+  const clauseAt = (i) => bounds.filter(b=>b<i).length;
 
-  const weight = num(/(\d+(?:\.\d+)?)\s*(?:ton|tonne|te|t|டன்|टन|toneladas?)\b/);
-  const legs   = num(/(\d+)\s*[- ]?leg/) ?? num(/(\d+)\s*sling/) ?? num(/(\d+)\s*லெக்/) ?? num(/(\d+)\s*ஸ்லிங்/) ?? num(/(\d+)\s*लेग/) ?? num(/(\d+)\s*स्लिंग/) ?? num(/(\d+)\s*cinta/) ?? num(/(\d+)\s*(?:élingue|brin)/);
-  const angle  = num(/(\d+(?:\.\d+)?)\s*(?:°|deg|degree)/);
-  const radius = num(/(\d+(?:\.\d+)?)\s*m\s*radius/) ?? num(/radius\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*m/);
-  const capacity = num(/capacity\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*(?:ton|t)\b/) ?? num(/rated\s*(?:capacity\s*)?(\d+(?:\.\d+)?)\s*(?:ton|t)\b/);
-  const offshore = /offshore|vessel|barge|platform|marine/.test(tt);
+  // 1. weights (number + unit), converted to tonnes
+  const tokens = [];
+  for(const m of s.matchAll(P_WEIGHT_RE)){
+    const unit = m[2].replace(/\s+/g,' ');
+    let val = pNum(m[1]);
+    let conv = null;
+    if(/^kg|^kilo/.test(unit)){ val = val/1000; conv = 'kg'; }
+    else if(/^lb/.test(unit)){ val = val*0.000453592; conv = 'lb'; }
+    tokens.push({start:m.index, end:m.index+m[0].length, val, conv, clause:clauseAt(m.index), strong:false, weak:false, load:false});
+  }
+  // 2. keywords go to the nearest weight in the same clause (tie -> the weight that follows)
+  for(const m of s.matchAll(P_KW_RE)){
+    const ks=m.index, ke=ks+m[0].length, cl=clauseAt(ks);
+    let best=null, bestD=Infinity, bestAfter=false;
+    for(const tk of tokens){
+      if(tk.clause!==cl) continue;
+      const after = tk.start>=ke;
+      const d = after ? tk.start-ke : (ks>=tk.end ? ks-tk.end : 0);
+      if(d<bestD || (d===bestD && after && !bestAfter)){ best=tk; bestD=d; bestAfter=after; }
+    }
+    if(!best) continue;
+    if(m[1]) best.strong=true; else if(m[2]) best.weak=true; else best.load=true;
+  }
+  const kind = (tk) => tk.strong ? 'cap' : tk.load ? 'load' : tk.weak ? 'cap' : 'none';
+  const caps = tokens.filter(tk=>kind(tk)==='cap');
+  const loads = tokens.filter(tk=>kind(tk)==='load');
+  const unl = tokens.filter(tk=>kind(tk)==='none');
+  const loadTok = loads[0] || unl[0] || null;
+  const candidates = loads.length ? loads.length : unl.length;
+  let weight = loadTok ? Math.round(loadTok.val*1000)/1000 : null;
+  let capacity = caps[0] ? Math.round(caps[0].val*1000)/1000 : null;
+  if(capacity===null){
+    const cm = s.match(/(?:capacity|capacidade|capacit[ée]|கெப்பாசிட்டி|क्षमता)\s*(?:of|de|do|da|du|:|=)?\s*(\d+(?:[.,]\d+)?)/);
+    if(cm) capacity = pNum(cm[1]);
+  }
+  if(weight===null) notes.push(t('ai_weight_missing'));
+  else if(candidates>1) notes.push(t('ai_note_multi_weight',{w:weight}));
+  if(loadTok && loadTok.conv) notes.push(t('ai_note_converted',{u:loadTok.conv}));
 
-  return {weight, legs, angle, radius, capacity, offshore};
+  // 3. legs
+  const LEGW = '(?:legs?|லெக்|लेग|pernas?|brins?|ramais?|ramal|branches?)';
+  let legs = null;
+  let lm = s.match(new RegExp('(\\d+)\\s*-?\\s*'+LEGW+'(?!['+P_LETTER+'])'));
+  if(!lm) lm = s.match(/(\d+)\s*-?\s*(?:slings?|ஸ்லிங்|स्लिंग|cintas?|eslingas?|élingues?)(?![a-z])/);
+  if(lm) legs = parseInt(lm[1],10);
+  else if(/(single|one)[\s-]*leg|perna única|brin unique/.test(s)) legs = 1;
+
+  // 4. angle + reference
+  let angle = null;
+  let am = s.match(/(\d+(?:[.,]\d+)?)\s*(?:°|º|deg(?:rees?|s)?|degree|டிகிரி|डिग्री|graus?|degr[ée]s?)/);
+  if(!am) am = s.match(/(?:angle|ângulo|angulo|ஆங்கிள்|कोण|एंगल)\s*(?:of|de|=|:)?\s*(\d+(?:[.,]\d+)?)/);
+  if(am) angle = pNum(am[1]);
+  const isV = /vertical|verticale|செங்குத்து|வெர்டிகல்|ऊर्ध्वाधर|वर्टिकल|लंबवत/.test(s);
+  const isH = /horizontal|horizontale|கிடைமட்ட|ஹாரிசாண்டல்|क्षैतिज|हॉरिजॉन्टल/.test(s);
+  const isInc = /included|incluído|incluido|inclus|between legs|entre pernas|entre brins/.test(s);
+  let ref = null;
+  if(isInc && angle!==null){ const v = angle/2; notes.push(t('ai_note_included',{a:angle, v:fmtDeg(v)})); angle = v; ref='v'; }
+  else if(isV && isH) notes.push(t('ai_note_ref_ambiguous'));
+  else if(isV) ref='v';
+  else if(isH) ref='h';
+
+  // 5. radius, offshore
+  const radius = (()=>{ const r1 = s.match(/(\d+(?:[.,]\d+)?)\s*(?:m|மீ|मी|metros?|mètres?|meters?|metres?)\s*(?:radius|raio|rayon|ரேடியஸ்|ஆரம்|रेडियस|त्रिज्या)/)
+      || s.match(/(?:radius|raio|rayon|ரேடியஸ்|रेडियस)\s*(?:of|de|=|:)?\s*(\d+(?:[.,]\d+)?)\s*(?:m|மீ|मी)/);
+      return r1 ? pNum(r1[1]) : null; })();
+  const offshore = /offshore|vessel|barge|platform|marine|navio|barcaça|plataforma|navire|plateforme|கப்பல்|ஆஃப்ஷோர்|ऑफशोर|जहाज/.test(s);
+  if(radius!==null && capacity===null) notes.push(t('ai_radius_note',{r:radius}));
+
+  return {weight, legs, angle, ref, radius, capacity, offshore, notes};
 }
 
 function stdBadgeClass(std){
@@ -1836,81 +2535,85 @@ function stdBadgeClass(std){
   return '';
 }
 
+// Step 1: read the text and ask the user to confirm every value.
 function runAI(){
-  const raw = document.getElementById('aiInput').value;
-  const p = parseAI(raw);
-  const out = document.getElementById('aiResult');
+  const ta = document.getElementById('aiInput');
+  const outEl = document.getElementById('aiResult');
+  if(!ta || !outEl) return;
+  const p = parseAI(ta.value);
+  window._aiParsed = p;
+  state.angleRef = p.ref || 'h'; // never inherit a stale reference; default = from horizontal (flagged as assumed)
+  const flag = (found) => found ? '' : `<span class="assumed">${t('ai_assumed')}</span>`;
+  outEl.innerHTML = `
+  <div class="card confirm-card">
+    <h3>🔎 ${t('ai_confirm_title')}</h3>
+    <div class="hint" style="margin:-4px 0 8px;">${t('ai_confirm_hint')}</div>
+    ${warnList(p.notes)}
+    <div class="row2" style="margin-top:10px;">
+      <div class="field"><label>${t('label_load_weight_rig')} ${flag(p.weight!==null)}</label><input type="number" inputmode="decimal" id="ai_w" value="${p.weight ?? ''}"></div>
+      <div class="field"><label>${t('label_num_legs')} ${flag(p.legs!==null)}</label><input type="number" inputmode="numeric" id="ai_n" value="${p.legs ?? 4}"></div>
+    </div>
+    ${angleRefHTML(flag(p.ref!==null))}
+    ${angleInputHTML('ai_a', p.angle ?? 60, flag(p.angle!==null))}
+    <div class="field"><label>${t('label_capacity_opt')}</label><input type="number" inputmode="decimal" id="ai_cap" value="${p.capacity ?? ''}"></div>
+    <button class="btn gradient" onclick="aiCompute()">✔ ${t('ai_btn_confirm')}</button>
+  </div>
+  <div id="ai_report"></div>`;
+  updateAngleEquiv();
+}
 
-  if(!p.weight){
-    out.innerHTML = `<div class="card"><div class="empty">${t('ai_no_weight')}<br><span class="mono">"25 ton load, 4 leg sling, 60° angle"</span></div></div>`;
-    return;
-  }
-
-  const legs = p.legs || 4;
-  const angle = p.angle || 60;
-  const W = p.weight;
-  const af = angleFactor(angle);
-  const tensionPerLeg = (W/legs)*af;
-  const conservativeLegs = legs===4 ? 3 : legs;
-  const tensionConservative = (W/conservativeLegs)*af;
-  const reqWLL = Math.max(tensionPerLeg, tensionConservative);
+// Step 2: calculate from the confirmed values only.
+function aiCompute(){
+  const v = V(); const warns = [];
+  const W = v.num('ai_w',{gt:0, max:MAX_T});
+  const legs = v.num('ai_n',{int:true, min:1, max:4});
+  let angle = null;
+  if(legs!==1) angle = v.num('ai_a',{gt:0, lt:90});
+  const cap = v.num('ai_cap',{optional:true, gt:0, max:MAX_T});
+  if(v.ok() && legs!==1) angleChecks(v, toHorizAngle(angle, state.angleRef), warns);
+  if(v.show('ai_report')) return;
+  const p = window._aiParsed || {};
+  const r = slingCalc(W, legs, angle, state.angleRef);
+  const reqWLL = Math.max(r.tension, r.tensionCons);
   const shackle = pickShackle(reqWLL);
-
-  let utilPct = null;
-  if(p.capacity){ utilPct = (W/p.capacity)*100; }
+  const utilPct = cap ? (W/cap)*100 : null;
   const cat = liftCategory(utilPct);
-
-  const warnings = [];
-  if(angle < 45) warnings.push(t('warning_angle',{angle:angle}));
-  if(legs===4) warnings.push(t('warning_4leg'));
-  if(p.radius && !p.capacity) warnings.push(t('warning_radius_no_capacity',{radius:p.radius}));
-  if(utilPct !== null && utilPct >= 90) warnings.push(t('warn_critical_lift'));
-  else if(utilPct !== null && utilPct >= 70) warnings.push(t('warn_caution_zone'));
-  warnings.push(t('warning_disclaimer'));
+  if(r.single) warns.unshift(t('note_single_leg'));
+  if(legs===4) warns.push(t('warning_4leg'));
+  if(p.radius && !cap) warns.push(t('warning_radius_no_capacity',{radius:p.radius}));
+  if(utilPct!==null && utilPct>100) warns.push(t('warn_overload'));
+  else if(utilPct!==null && utilPct>=90) warns.push(t('warn_critical_lift'));
+  else if(utilPct!==null && utilPct>=70) warns.push(t('warn_caution_zone'));
+  if(p.offshore) warns.push(t('warn_offshore'));
+  warns.push(t('warning_disclaimer'));
 
   const standards = ['ASME B30.9', 'ASME B30.26', 'ASME B30.5', 'OSHA 1926.1400'];
   if(p.offshore || p.radius) standards.push('DNV-ST-N001');
   if(utilPct !== null && utilPct>=70) standards.push('API RP 2D');
 
-  // Semi-circle gauge: primary focus is Crane Utilization with 3 fixed colour zones
-  // (0-70% safe, 70-90% caution, 90%+ danger). Sling tension/WLL details are already
-  // shown below in the Full Lift Report grid, so when utilization is unknown we show
-  // a muted "no data" gauge instead of guessing.
-  let heroTitle, heroSub;
+  const angleTxt = r.single ? t('note_single_leg') : t('result_angle_used',{h:fmtDeg(r.h), v:fmtDeg(r.v)});
   const hasUtil = utilPct !== null;
-  if(hasUtil){
-    heroTitle = t('gauge_crane_util_title');
-    heroSub = t('gauge_crane_util_sub',{W:W, cap:p.capacity});
-  } else {
-    heroTitle = t('ai_tag_title');
-    heroSub = t('ai_tag_sub',{legs:legs, angle:angle, W:W});
-  }
-  const gaugeSvg = gaugeArcSVG(utilPct, hasUtil);
-
-  // Status badge: only claim "safe" when we actually have utilization data to back it up
+  const heroTitle = hasUtil ? t('gauge_crane_util_title') : t('ai_tag_title');
+  const heroSub = hasUtil ? t('gauge_crane_util_sub',{W:W, cap:cap}) : t('ai_tag_sub',{legs:legs, angle:r.single?'—':fmtDeg(r.h), W:W});
   let statusCls, statusIcon, statusLabel, statusSub;
-  if(!hasUtil){
-    statusCls='status-neutral'; statusIcon='📋'; statusLabel=t('status_neutral_label'); statusSub=t('status_neutral_sub');
-  } else if(utilPct < 70){
-    statusCls='status-safe'; statusIcon='✅'; statusLabel=t('status_safe_label'); statusSub=t('status_safe_sub');
-  } else if(utilPct < 90){
-    statusCls='status-caution'; statusIcon='⚠️'; statusLabel=t('status_caution_label'); statusSub=t('status_caution_sub');
-  } else {
-    statusCls='status-critical'; statusIcon='✕'; statusLabel=t('status_critical_label'); statusSub=t('status_critical_sub');
-  }
-
+  if(!hasUtil){ statusCls='status-neutral'; statusIcon='📋'; statusLabel=t('status_neutral_label'); statusSub=t('status_neutral_sub'); }
+  else if(utilPct > 100){ statusCls='status-critical'; statusIcon='⛔'; statusLabel=t('badge_overload'); statusSub=t('warn_overload'); }
+  else if(utilPct < 70){ statusCls='status-safe'; statusIcon='✅'; statusLabel=t('status_safe_label'); statusSub=t('status_safe_sub'); }
+  else if(utilPct < 90){ statusCls='status-caution'; statusIcon='⚠️'; statusLabel=t('status_caution_label'); statusSub=t('status_caution_sub'); }
+  else { statusCls='status-critical'; statusIcon='✕'; statusLabel=t('status_critical_label'); statusSub=t('status_critical_sub'); }
   const zoneLegend = hasUtil ? `
-    <div class="card">
+      <div class="divider"></div>
       <h3 style="margin-bottom:12px;">${t('zone_legend_title')}</h3>
       <div class="zone-legend-row"><span class="zone-dot green"></span><div class="zone-text"><b>0–70%</b> — ${t('zone_safe_desc')}</div></div>
       <div class="zone-legend-row"><span class="zone-dot orange"></span><div class="zone-text"><b>70–90%</b> — ${t('zone_caution_desc')}</div></div>
-      <div class="zone-legend-row"><span class="zone-dot red"></span><div class="zone-text"><b>90%+</b> — ${t('zone_danger_desc')}</div></div>
-    </div>` : '';
+      <div class="zone-legend-row"><span class="zone-dot red"></span><div class="zone-text"><b>90%+</b> — ${t('zone_danger_desc')}</div></div>` : '';
+  const safetyIcon = statusCls==='status-safe'?'ic-green':statusCls==='status-caution'?'ic-orange':statusCls==='status-critical'?'ic-red':'ic-blue';
+  const safetyText = statusCls==='status-safe'?'🟢 '+t('safety_safe_label'):statusCls==='status-caution'?'🟡 '+t('safety_caution_label'):statusCls==='status-critical'?'🔴 '+(utilPct>100?t('badge_overload'):t('safety_overload_label')):'⚪ '+t('status_neutral_label');
 
-  out.innerHTML = `
+  out('ai_report', `
     <div class="card">
       <div class="result-hero">
-        <div class="gauge-arc-wrap">${gaugeSvg}</div>
+        <div class="gauge-arc-wrap">${gaugeArcSVG(utilPct, hasUtil)}</div>
         <div class="result-hero-info">
           <div class="result-hero-title">${heroTitle}</div>
           <div class="result-hero-sub">${heroSub}</div>
@@ -1920,10 +2623,9 @@ function runAI(){
           <div><div class="status-label">${statusLabel}</div><div class="status-sub">${statusSub}</div></div>
         </div>
       </div>
-    </div>
-    ${zoneLegend}
-
-    <div class="card">
+      <div class="hint">${t('ai_values_used',{W:W, n:legs, angle:angleTxt})}</div>
+      ${zoneLegend}
+      <div class="divider"></div>
       <h3>${t('ai_report_title')}</h3>
       <div class="lift-report-grid">
         <div class="lift-card">
@@ -1936,19 +2638,19 @@ function runAI(){
           <div class="lift-card-icon ic-teal">${ICONS.link}</div>
           <div class="lift-card-label">${t('report_required_wll_title')}</div>
           <div class="lift-card-value">${roundUpStandard(reqWLL)} t</div>
-          <div class="lift-card-sub">${t('report_web_sling_required')}</div>
+          <div class="lift-card-sub">${t('report_per_leg')}</div>
         </div>
         <div class="lift-card">
           <div class="lift-card-icon ic-orange">${ICONS.shackle}</div>
           <div class="lift-card-label">${t('report_required_shackle_title')}</div>
-          <div class="lift-card-value">${shackle.wll} t</div>
-          <div class="lift-card-sub">${t('report_bow_shackle')}</div>
+          <div class="lift-card-value">${shackle.wll!==null ? shackle.wll+' t' : '>150 t'}</div>
+          <div class="lift-card-sub">${shackle.wll!==null ? shackle.size+' · ≈ '+shortTons(shackle.wll)+' sh tn' : shackle.size}</div>
         </div>
         <div class="lift-card">
           <div class="lift-card-icon ic-blue">${ICONS.percent}</div>
           <div class="lift-card-label">${t('gauge_crane_util_title')}</div>
-          <div class="lift-card-value">${utilPct!==null ? utilPct.toFixed(1)+'%' : '—'}</div>
-          ${utilPct===null ? `<div class="lift-card-sub">${t('util_placeholder')}</div>` : ''}
+          <div class="lift-card-value">${hasUtil ? utilPct.toFixed(1)+'%' : '—'}</div>
+          ${hasUtil ? '' : `<div class="lift-card-sub">${t('util_placeholder')}</div>`}
         </div>
         <div class="lift-card">
           <div class="lift-card-icon ic-purple">${ICONS.flag}</div>
@@ -1956,116 +2658,119 @@ function runAI(){
           <div class="lift-card-value" style="font-size:14px;">${cat ? `<span class="badge ${cat.cls}">${cat.label}</span>` : `<span style="color:var(--muted); font-size:12px;">${t('category_placeholder')}</span>`}</div>
         </div>
         <div class="lift-card">
-          <div class="lift-card-icon ${statusCls==='status-safe'?'ic-green':statusCls==='status-caution'?'ic-orange':statusCls==='status-critical'?'ic-red':'ic-blue'}">${ICONS.shield}</div>
+          <div class="lift-card-icon ${safetyIcon}">${ICONS.shield}</div>
           <div class="lift-card-label">${t('report_safety_status_title')}</div>
-          <div class="lift-card-value" style="font-size:15px;">${statusCls==='status-safe'?'🟢':statusCls==='status-caution'?'🟡':statusCls==='status-critical'?'🔴':'⚪'} ${statusCls==='status-safe'?t('safety_safe_label'):statusCls==='status-caution'?t('safety_caution_label'):statusCls==='status-critical'?t('safety_overload_label'):t('status_neutral_label')}</div>
+          <div class="lift-card-value" style="font-size:15px;">${safetyText}</div>
         </div>
       </div>
-
       <div class="divider"></div>
       <h3 style="margin-bottom:8px;">${t('ai_warnings_title')}</h3>
-      <ul class="warn-list">${warnings.map(w=>`<li>${w}</li>`).join('')}</ul>
-
+      ${warnList(warns)}
       <div class="divider"></div>
       <h3 style="margin-bottom:2px;">${t('ai_standards_title')}</h3>
       <div class="std-list">${standards.map(s=>`<span class="${stdBadgeClass(s)}">${s}</span>`).join('')}</div>
       <div class="hint" style="margin-top:8px;">${t('standards_disclaimer')}</div>
-    </div>
-  `;
+    </div>`);
 }
 
-function viewRigging(){
-  const chips = RIGGING_SUBS().map(s => `<div class="chip ${state.sub.rigging===s.id?'active':''}" onclick="setSub('rigging','${s.id}')">${s.label}</div>`).join('');
-  let body = '';
-  if(state.sub.rigging==='sling') body = slingForm();
-  else if(state.sub.rigging==='shackle') body = shackleForm();
-  else if(state.sub.rigging==='crane') body = craneForm();
-  else if(state.sub.rigging==='cog') body = cogForm();
-  return `<div class="chips">${chips}</div>${body}`;
-}
-
+/* ============================= CORE: SLING TENSION ============================= */
 function slingForm(){
   return `
   <div class="card">
     <h3>${t('sling_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_load_weight')}</label><input type="number" id="s_w" value="25"></div>
-      <div class="field"><label>${t('label_num_legs')}</label><input type="number" id="s_n" value="4"></div>
+      <div class="field"><label>${t('label_load_weight')}</label><input type="number" inputmode="decimal" id="s_w" value="25"></div>
+      <div class="field"><label>${t('label_num_legs')}</label><input type="number" inputmode="numeric" id="s_n" value="4"></div>
     </div>
-    <div class="field"><label>${t('label_sling_angle')}</label><input type="number" id="s_a" value="60"></div>
+    ${angleRefHTML()}
+    ${angleInputHTML('s_a', 60)}
     <button class="btn" onclick="calcSling()">${t('btn_calc_tension')}</button>
   </div>
   <div id="s_out"></div>`;
 }
 function calcSling(){
-  const W = parseFloat(document.getElementById('s_w').value);
-  const n = parseInt(document.getElementById('s_n').value);
-  const a = parseFloat(document.getElementById('s_a').value);
-  if(!W || !n || !a){ document.getElementById('s_out').innerHTML=''; return; }
-  const af = angleFactor(a);
-  const tension = (W/n)*af;
-  const conservativeN = n===4 ? 3 : n;
-  const tensionCons = (W/conservativeN)*af;
-  document.getElementById('s_out').innerHTML = `
+  const v=V(), warns=[];
+  const W=v.num('s_w',{gt:0, max:MAX_T});
+  const n=v.num('s_n',{int:true, min:1, max:4});
+  let a=null;
+  if(n!==1) a=v.num('s_a',{gt:0, lt:90});
+  if(v.ok() && n!==1) angleChecks(v, toHorizAngle(a, state.angleRef), warns);
+  if(v.show('s_out')) return;
+  const r=slingCalc(W, n, a, state.angleRef);
+  if(r.single) warns.unshift(t('note_single_leg'));
+  if(n===4) warns.push(t('warning_4leg'));
+  out('s_out', `
   <div class="card">
     <div class="result-grid">
-      <div class="result"><div class="k">${t('result_angle_factor')}</div><div class="v blue">${af.toFixed(3)}</div></div>
-      <div class="result"><div class="k">${t('result_tension_leg')}</div><div class="v">${tension.toFixed(2)} t</div></div>
-      <div class="result"><div class="k">${t('result_tension_cons_short')}</div><div class="v green">${tensionCons.toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_angle_factor')}</div><div class="v blue">${r.factor.toFixed(3)}</div></div>
+      <div class="result"><div class="k">${t('result_tension_leg')}</div><div class="v">${r.tension.toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_tension_cons_short')}</div><div class="v green">${r.tensionCons.toFixed(2)} t</div></div>
       <div class="result"><div class="k">${t('result_total_vertical')}</div><div class="v">${W.toFixed(2)} t</div></div>
     </div>
-    ${a<45?`<ul class="warn-list"><li>${t('warn_angle_below45')}</li></ul>`:''}
-  </div>`;
+    ${r.single ? '' : `<div class="hint">${t('result_angle_used',{h:fmtDeg(r.h), v:fmtDeg(r.v)})}</div>`}
+    ${warnList(warns)}
+  </div>`);
 }
 
+/* ============================= CORE: SHACKLE ============================= */
 function shackleForm(){
   return `
   <div class="card">
     <h3>${t('shackle_title')}</h3>
-    <div class="field"><label>${t('label_required_wll')}</label><input type="number" id="sh_w" value="7.2"></div>
+    <div class="field"><label>${t('label_required_wll')}</label><input type="number" inputmode="decimal" id="sh_w" value="7.2"></div>
     <button class="btn" onclick="calcShackle()">${t('btn_find_shackle')}</button>
   </div>
   <div id="sh_out"></div>`;
 }
 function calcShackle(){
-  const w = parseFloat(document.getElementById('sh_w').value);
-  if(!w){ document.getElementById('sh_out').innerHTML=''; return; }
-  const s = pickShackle(w);
-  document.getElementById('sh_out').innerHTML = `
+  const v=V();
+  const w=v.num('sh_w',{gt:0, max:1000});
+  if(v.show('sh_out')) return;
+  const s=pickShackle(w);
+  if(s.wll===null){
+    out('sh_out', `<div class="tagcard"><div class="diamond" style="background:var(--red)"><div class="n">&gt;150</div><div class="u">t WLL</div></div><div class="tinfo"><div class="t1">${s.size}</div><div class="t2">${t('shackle_tag_sub',{w:w})}</div></div></div>`);
+    return;
+  }
+  out('sh_out', `
   <div class="tagcard">
-    <div class="diamond"><div class="n">${s.wll}</div><div class="u">T WLL</div></div>
-    <div class="tinfo"><div class="t1">${s.size}</div><div class="t2">${t('shackle_tag_sub',{w:w})}</div></div>
-  </div>`;
+    <div class="diamond"><div class="n">${s.wll}</div><div class="u">t WLL</div></div>
+    <div class="tinfo"><div class="t1">${s.size}</div><div class="t2">${t('shackle_tag_sub',{w:w})}</div><div class="t2">≈ ${shortTons(s.wll)} US sh tn</div></div>
+  </div>
+  <div class="card"><div class="hint" style="margin-top:0;">${t('shackle_units_note',{st:shortTons(s.wll)})}</div></div>`);
 }
 
+/* ============================= CORE: CRANE UTILIZATION ============================= */
 function craneForm(){
   return `
   <div class="card">
     <h3>${t('crane_title')}</h3>
-    <div class="field"><label>${t('label_load_weight_rig')}</label><input type="number" id="c_w" value="25"></div>
-    <div class="field"><label>${t('label_rated_capacity')}</label><input type="number" id="c_r" value="32"></div>
+    <div class="field"><label>${t('label_load_weight_rig')}</label><input type="number" inputmode="decimal" id="c_w" value="25"></div>
+    <div class="field"><label>${t('label_rated_capacity')}</label><input type="number" inputmode="decimal" id="c_r" value="32"></div>
     <div class="hint">${t('hint_crane')}</div>
     <button class="btn" onclick="calcCrane()">${t('btn_calc_util')}</button>
   </div>
   <div id="c_out"></div>`;
 }
 function calcCrane(){
-  const w = parseFloat(document.getElementById('c_w').value);
-  const r = parseFloat(document.getElementById('c_r').value);
-  if(!w || !r){ document.getElementById('c_out').innerHTML=''; return; }
-  const util = (w/r)*100;
-  const cat = liftCategory(util);
-  document.getElementById('c_out').innerHTML = `
+  const v=V();
+  const w=v.num('c_w',{gt:0, max:MAX_T});
+  const r=v.num('c_r',{gt:0, max:MAX_T});
+  if(v.show('c_out')) return;
+  const util=(w/r)*100;
+  const cat=liftCategory(util);
+  const warns = util>100 ? [t('warn_overload')] : util>=90 ? [t('warn_critical_lift')] : util>=70 ? [t('warn_caution_zone')] : [];
+  out('c_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_utilization')}</div><div class="v ${util>=90?'red':util>=70?'':'green'}" style="${util>=70&&util<90?'color:var(--orange);':''}">${util.toFixed(1)}%</div></div>
-      <div class="result"><div class="k">${t('result_margin')}</div><div class="v blue">${(r-w).toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_margin')}</div><div class="v ${r-w<0?'red':'blue'}">${(r-w).toFixed(2)} t</div></div>
     </div>
     <div style="margin-top:10px;"><span class="badge ${cat.cls}">${cat.label}</span></div>
-    ${util>=90?`<ul class="warn-list"><li>${t('warn_critical_lift')}</li></ul>`:util>=70?`<ul class="warn-list"><li>${t('warn_caution_zone')}</li></ul>`:''}
-  </div>`;
+    ${warnList(warns)}
+  </div>`);
 }
 
+/* ============================= CORE: CENTRE OF GRAVITY ============================= */
 function cogState(){ if(!window._cog) window._cog=[{w:1000,x:0,y:0,z:0},{w:1500,x:4,y:1,z:0}]; return window._cog; }
 function cogForm(){
   const rows = cogState();
@@ -2076,11 +2781,11 @@ function cogForm(){
       <tr><th>${t('table_weight')}</th><th>${t('table_x')}</th><th>${t('table_y')}</th><th>${t('table_z')}</th><th></th></tr>
       ${rows.map((r,i)=>`
         <tr>
-          <td><input type="number" value="${r.w}" onchange="updCog(${i},'w',this.value)"></td>
-          <td><input type="number" value="${r.x}" onchange="updCog(${i},'x',this.value)"></td>
-          <td><input type="number" value="${r.y}" onchange="updCog(${i},'y',this.value)"></td>
-          <td><input type="number" value="${r.z}" onchange="updCog(${i},'z',this.value)"></td>
-          <td><button class="rm-row" onclick="rmCog(${i})">✕</button></td>
+          <td><input type="number" inputmode="decimal" value="${r.w}" onchange="updCog(${i},'w',this.value)" aria-label="${t('table_weight')} ${i+1}"></td>
+          <td><input type="number" inputmode="decimal" value="${r.x}" onchange="updCog(${i},'x',this.value)" aria-label="${t('table_x')} ${i+1}"></td>
+          <td><input type="number" inputmode="decimal" value="${r.y}" onchange="updCog(${i},'y',this.value)" aria-label="${t('table_y')} ${i+1}"></td>
+          <td><input type="number" inputmode="decimal" value="${r.z}" onchange="updCog(${i},'z',this.value)" aria-label="${t('table_z')} ${i+1}"></td>
+          <td><button class="rm-row" onclick="rmCog(${i})" aria-label="✕">✕</button></td>
         </tr>`).join('')}
     </table>
     <button class="btn secondary" onclick="addCog()" style="margin-bottom:10px;">${t('btn_add_component')}</button>
@@ -2088,17 +2793,27 @@ function cogForm(){
   </div>
   <div id="cog_out"></div>`;
 }
-function updCog(i,k,v){ cogState()[i][k]=parseFloat(v)||0; }
+function updCog(i,k,v){ const n=parseFloat(v); cogState()[i][k]= isFinite(n) ? n : NaN; }
 function addCog(){ cogState().push({w:0,x:0,y:0,z:0}); render(); }
 function rmCog(i){ cogState().splice(i,1); render(); }
 function calcCog(){
   const rows = cogState();
-  const totalW = rows.reduce((s,r)=>s+r.w,0);
-  if(!totalW){ document.getElementById('cog_out').innerHTML=''; return; }
+  const v = V();
+  rows.forEach((r,i)=>{
+    if(!isFinite(r.w) || r.w<0) v.errs.push(t('err_min',{f:`${t('table_weight')} #${i+1}`, min:0}));
+    else if(r.w>1e7) v.errs.push(t('err_max',{f:`${t('table_weight')} #${i+1}`, max:1e7}));
+    ['x','y','z'].forEach(k=>{
+      if(!isFinite(r[k])) v.errs.push(t('err_required',{f:`${t('table_'+k)} #${i+1}`}));
+      else if(Math.abs(r[k])>10000) v.errs.push(t('err_max',{f:`|${t('table_'+k)}| #${i+1}`, max:10000}));
+    });
+  });
+  const totalW = rows.reduce((s,r)=>s+(isFinite(r.w)?r.w:0),0);
+  v.check(rows.length>0 && totalW>0, t('err_cog_none'));
+  if(v.show('cog_out')) return;
   const cx = rows.reduce((s,r)=>s+r.w*r.x,0)/totalW;
   const cy = rows.reduce((s,r)=>s+r.w*r.y,0)/totalW;
   const cz = rows.reduce((s,r)=>s+r.w*r.z,0)/totalW;
-  document.getElementById('cog_out').innerHTML = `
+  out('cog_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_total_weight')}</div><div class="v">${totalW.toFixed(0)} kg</div></div>
@@ -2106,15 +2821,10 @@ function calcCog(){
       <div class="result"><div class="k">${t('result_cogy')}</div><div class="v blue">${cy.toFixed(3)} m</div></div>
       <div class="result"><div class="k">${t('result_cogz')}</div><div class="v blue">${cz.toFixed(3)} m</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
 
-function viewSteel(){
-  const chips = STEEL_SUBS().map(s => `<div class="chip ${state.sub.steel===s.id?'active':''}" onclick="setSub('steel','${s.id}')">${s.label}</div>`).join('');
-  const map = { pipe: pipeForm, plate: plateForm, roundbar: roundBarForm, beam: beamForm };
-  const body = (map[state.sub.steel] || pipeForm)();
-  return `<div class="chips">${chips}</div>${body}`;
-}
+/* ============================= CORE / EXTRAS / BETA: STEEL WEIGHTS ============================= */
 function materialSelect(id, selected){
   return `<select id="${id}">${MATERIALS.map(m=>`<option value="${m.id}" ${m.id===selected?'selected':''}>${t(m.labelKey)}</option>`).join('')}</select>`;
 }
@@ -2123,67 +2833,69 @@ function pipeForm(){
   <div class="card">
     <h3>${t('pipe_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_od')}</label><input type="number" id="p_od" value="323.9"></div>
-      <div class="field"><label>${t('label_wt')}</label><input type="number" id="p_t" value="9.5"></div>
+      <div class="field"><label>${t('label_od')}</label><input type="number" inputmode="decimal" id="p_od" value="323.9"></div>
+      <div class="field"><label>${t('label_wt')}</label><input type="number" inputmode="decimal" id="p_t" value="9.5"></div>
     </div>
-    <div class="field"><label>${t('label_length')}</label><input type="number" id="p_l" value="12"></div>
+    <div class="field"><label>${t('label_length')}</label><input type="number" inputmode="decimal" id="p_l" value="12"></div>
     <button class="btn" onclick="calcPipe()">${t('btn_calc_weight')}</button>
   </div>
   <div id="p_out"></div>`;
 }
 function calcPipe(){
-  const od=parseFloat(document.getElementById('p_od').value);
-  const th=parseFloat(document.getElementById('p_t').value);
-  const l=parseFloat(document.getElementById('p_l').value);
-  if(!od||!th){ document.getElementById('p_out').innerHTML=''; return; }
+  const v=V();
+  const od=v.num('p_od',{gt:0, max:5000});
+  const th=v.num('p_t',{gt:0, max:500});
+  const l=v.num('p_l',{gt:0, max:1000});
+  if(v.ok()) v.check(th < od/2, t('err_pipe_wall'), ['p_t']);
+  if(v.show('p_out')) return;
   const kgPerM = 0.02466*th*(od-th);
-  const total = kgPerM*(l||0);
-  document.getElementById('p_out').innerHTML = `
+  const total = kgPerM*l;
+  out('p_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_unit_weight')}</div><div class="v">${kgPerM.toFixed(2)} kg/m</div></div>
-      <div class="result"><div class="k">${t('result_total_weight_len',{l:l||0})}</div><div class="v green">${(total/1000).toFixed(3)} t</div></div>
+      <div class="result"><div class="k">${t('result_total_weight_len',{l:l})}</div><div class="v green">${(total/1000).toFixed(3)} t</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
 function plateForm(){
   return `
   <div class="card">
     <h3>${t('plate_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_length_m')}</label><input type="number" id="pl_l" value="2"></div>
-      <div class="field"><label>${t('label_width_m')}</label><input type="number" id="pl_w" value="1"></div>
+      <div class="field"><label>${t('label_length_m')}</label><input type="number" inputmode="decimal" id="pl_l" value="2"></div>
+      <div class="field"><label>${t('label_width_m')}</label><input type="number" inputmode="decimal" id="pl_w" value="1"></div>
     </div>
-    <div class="field"><label>${t('label_thickness_mm')}</label><input type="number" id="pl_t" value="10"></div>
+    <div class="field"><label>${t('label_thickness_mm')}</label><input type="number" inputmode="decimal" id="pl_t" value="10"></div>
     <button class="btn" onclick="calcPlate()">${t('btn_calc_weight')}</button>
   </div>
   <div id="pl_out"></div>`;
 }
 function calcPlate(){
-  const l=parseFloat(document.getElementById('pl_l').value);
-  const w=parseFloat(document.getElementById('pl_w').value);
-  const th=parseFloat(document.getElementById('pl_t').value);
-  if(!l||!w||!th){ document.getElementById('pl_out').innerHTML=''; return; }
+  const v=V();
+  const l=v.num('pl_l',{gt:0, max:100});
+  const w=v.num('pl_w',{gt:0, max:100});
+  const th=v.num('pl_t',{gt:0, max:500});
+  if(v.show('pl_out')) return;
   const kg = l*w*th*7.85;
-  document.getElementById('pl_out').innerHTML = `
+  out('pl_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_plate_weight')}</div><div class="v">${kg.toFixed(1)} kg</div></div>
       <div class="result"><div class="k">${t('result_in_tonnes')}</div><div class="v green">${(kg/1000).toFixed(3)} t</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
-
 function roundBarForm(){
   return `
   <div class="card">
     <h3>${t('rb_title')}</h3>
     <div class="field"><label>${t('label_material')}</label>${materialSelect('rb_mat','steel')}</div>
     <div class="row2">
-      <div class="field"><label>${t('label_dia_round_bar')}</label><input type="number" id="rb_d" value="50"></div>
-      <div class="field"><label>${t('label_length')}</label><input type="number" id="rb_l" value="6"></div>
+      <div class="field"><label>${t('label_dia_round_bar')}</label><input type="number" inputmode="decimal" id="rb_d" value="50"></div>
+      <div class="field"><label>${t('label_length')}</label><input type="number" inputmode="decimal" id="rb_l" value="6"></div>
     </div>
-    <div class="field"><label>${t('label_quantity')}</label><input type="number" id="rb_q" value="1"></div>
+    <div class="field"><label>${t('label_quantity')}</label><input type="number" inputmode="numeric" id="rb_q" value="1"></div>
     <button class="btn" onclick="calcRoundBar()">${t('btn_calc_weight')}</button>
   </div>
   <div id="rb_out"></div>`;
@@ -2191,379 +2903,287 @@ function roundBarForm(){
 function calcRoundBar(){
   const matId = document.getElementById('rb_mat').value;
   const density = MATERIALS.find(m=>m.id===matId).density;
-  const d=parseFloat(document.getElementById('rb_d').value);
-  const l=parseFloat(document.getElementById('rb_l').value);
-  const q=parseFloat(document.getElementById('rb_q').value)||1;
-  if(!d){ document.getElementById('rb_out').innerHTML=''; return; }
+  const v=V();
+  const d=v.num('rb_d',{gt:0, max:2000});
+  const l=v.num('rb_l',{gt:0, max:1000});
+  const q=v.num('rb_q',{int:true, min:1, max:100000});
+  if(v.show('rb_out')) return;
   const kgPerM = 7.854e-7 * d * d * density;
-  const total = kgPerM*(l||0)*q;
-  document.getElementById('rb_out').innerHTML = `
+  const total = kgPerM*l*q;
+  out('rb_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_unit_weight')}</div><div class="v">${kgPerM.toFixed(2)} kg/m</div></div>
-      <div class="result"><div class="k">${t('result_total_weight_qty',{l:l||0, q:q})}</div><div class="v green">${(total/1000).toFixed(3)} t</div></div>
+      <div class="result"><div class="k">${t('result_total_weight_qty',{l:l, q:q})}</div><div class="v green">${(total/1000).toFixed(3)} t</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
-
 function beamForm(){
   return `
   <div class="card">
     <h3>${t('beam_title')}</h3>
     <div class="field"><label>${t('label_material')}</label>${materialSelect('bm_mat','steel')}</div>
     <div class="row2">
-      <div class="field"><label>${t('label_beam_height')}</label><input type="number" id="bm_h" value="300"></div>
-      <div class="field"><label>${t('label_flange_width')}</label><input type="number" id="bm_f" value="150"></div>
+      <div class="field"><label>${t('label_beam_height')}</label><input type="number" inputmode="decimal" id="bm_h" value="300"></div>
+      <div class="field"><label>${t('label_flange_width')}</label><input type="number" inputmode="decimal" id="bm_f" value="150"></div>
     </div>
     <div class="row2">
-      <div class="field"><label>${t('label_web_thickness')}</label><input type="number" id="bm_tw" value="8"></div>
-      <div class="field"><label>${t('label_flange_thickness')}</label><input type="number" id="bm_tf" value="12"></div>
+      <div class="field"><label>${t('label_web_thickness')}</label><input type="number" inputmode="decimal" id="bm_tw" value="8"></div>
+      <div class="field"><label>${t('label_flange_thickness')}</label><input type="number" inputmode="decimal" id="bm_tf" value="12"></div>
     </div>
     <div class="row2">
-      <div class="field"><label>${t('label_length')}</label><input type="number" id="bm_l" value="6"></div>
-      <div class="field"><label>${t('label_quantity')}</label><input type="number" id="bm_q" value="1"></div>
+      <div class="field"><label>${t('label_length')}</label><input type="number" inputmode="decimal" id="bm_l" value="6"></div>
+      <div class="field"><label>${t('label_quantity')}</label><input type="number" inputmode="numeric" id="bm_q" value="1"></div>
     </div>
     <button class="btn" onclick="calcBeam()">${t('btn_calc_weight')}</button>
+    <div class="hint">${t('beam_note')}</div>
   </div>
   <div id="bm_out"></div>`;
 }
 function calcBeam(){
   const matId = document.getElementById('bm_mat').value;
   const density = MATERIALS.find(m=>m.id===matId).density;
-  const h=parseFloat(document.getElementById('bm_h').value);
-  const f=parseFloat(document.getElementById('bm_f').value);
-  const tw=parseFloat(document.getElementById('bm_tw').value);
-  const tf=parseFloat(document.getElementById('bm_tf').value);
-  const l=parseFloat(document.getElementById('bm_l').value);
-  const q=parseFloat(document.getElementById('bm_q').value)||1;
-  if(!h||!f||!tw||!tf){ document.getElementById('bm_out').innerHTML=''; return; }
-  const areaMm2 = 2*f*tf + (h-2*tf)*tw; // two flanges + web, mm²
+  const v=V();
+  const h=v.num('bm_h',{gt:0, max:3000});
+  const f=v.num('bm_f',{gt:0, max:2000});
+  const tw=v.num('bm_tw',{gt:0, max:500});
+  const tf=v.num('bm_tf',{gt:0, max:500});
+  const l=v.num('bm_l',{gt:0, max:1000});
+  const q=v.num('bm_q',{int:true, min:1, max:100000});
+  if(v.ok()) v.check(2*tf < h && tw < f, t('err_beam_geom'), ['bm_tf','bm_tw']);
+  if(v.show('bm_out')) return;
+  const areaMm2 = 2*f*tf + (h-2*tf)*tw;
   const kgPerM = areaMm2 * density * 1e-6;
-  const total = kgPerM*(l||0)*q;
-  document.getElementById('bm_out').innerHTML = `
+  const total = kgPerM*l*q;
+  out('bm_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_unit_weight')}</div><div class="v">${kgPerM.toFixed(2)} kg/m</div></div>
-      <div class="result"><div class="k">${t('result_total_weight_qty',{l:l||0, q:q})}</div><div class="v green">${(total/1000).toFixed(3)} t</div></div>
+      <div class="result"><div class="k">${t('result_total_weight_qty',{l:l, q:q})}</div><div class="v green">${(total/1000).toFixed(3)} t</div></div>
     </div>
-  </div>`;
+    <div class="hint">${t('beam_note')}</div>
+  </div>`);
 }
 
-function viewOffshore(){
-  const chips = OFFSHORE_SUBS().map(s => `<div class="chip ${state.sub.offshore===s.id?'active':''}" onclick="setSub('offshore','${s.id}')">${s.label}</div>`).join('');
-  let body='';
-  if(state.sub.offshore==='wind') body=windForm();
-  else if(state.sub.offshore==='daf') body=dafForm();
-  else if(state.sub.offshore==='gbp') body=gbpForm();
-  return `<div class="chips">${chips}</div>${body}`;
-}
+/* ============================= BETA: OFFSHORE-TYPE TOOLS ============================= */
 function windForm(){
   return `
   <div class="card">
     <h3>${t('wind_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_wind_speed')}</label><input type="number" id="w_v" value="20"></div>
-      <div class="field"><label>${t('label_drag_coeff')}</label><input type="number" id="w_cd" value="1.2"></div>
+      <div class="field"><label>${t('label_wind_speed')}</label><input type="number" inputmode="decimal" id="w_v" value="20"></div>
+      <div class="field"><label>${t('label_drag_coeff')}</label><input type="number" inputmode="decimal" id="w_cd" value="1.2"></div>
     </div>
-    <div class="field"><label>${t('label_area')}</label><input type="number" id="w_a" value="15"></div>
+    <div class="field"><label>${t('label_area')}</label><input type="number" inputmode="decimal" id="w_a" value="15"></div>
     <button class="btn" onclick="calcWind()">${t('btn_calc_wind')}</button>
     <div class="hint">${t('hint_wind')}</div>
   </div>
   <div id="w_out"></div>`;
 }
 function calcWind(){
-  const v=parseFloat(document.getElementById('w_v').value);
-  const cd=parseFloat(document.getElementById('w_cd').value);
-  const a=parseFloat(document.getElementById('w_a').value);
-  if(!v||!cd||!a){ document.getElementById('w_out').innerHTML=''; return; }
+  const vv=V();
+  const v=vv.num('w_v',{gt:0, max:100});
+  const cd=vv.num('w_cd',{gt:0, max:3});
+  const a=vv.num('w_a',{gt:0, max:10000});
+  if(vv.show('w_out')) return;
   const F = 0.5*1.225*v*v*cd*a;
-  document.getElementById('w_out').innerHTML = `
+  out('w_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_wind_force')}</div><div class="v">${F.toFixed(0)} N</div></div>
       <div class="result"><div class="k">${t('result_tonnes_force')}</div><div class="v green">${(F/9810).toFixed(3)} t</div></div>
     </div>
-    ${v>18?`<ul class="warn-list"><li>${t('warn_wind_high')}</li></ul>`:''}
-  </div>`;
+    ${v>9 ? warnList([t('warn_wind_high')]) : ''}
+  </div>`);
 }
 function dafForm(){
   return `
   <div class="card">
     <h3>${t('daf_title')}</h3>
-    <div class="field"><label>${t('label_hs')}</label><input type="number" id="d_hs" value="1.0"></div>
-    <div class="field"><label>${t('label_lift_weight')}</label><input type="number" id="d_w" value="25"></div>
+    <div class="field"><label>${t('label_hs')}</label><input type="number" inputmode="decimal" id="d_hs" value="1.0"></div>
+    <div class="field"><label>${t('label_lift_weight')}</label><input type="number" inputmode="decimal" id="d_w" value="25"></div>
     <button class="btn" onclick="calcDaf()">${t('btn_estimate_daf')}</button>
     <div class="hint">${t('hint_daf')}</div>
   </div>
   <div id="d_out"></div>`;
 }
 function calcDaf(){
-  const hs=parseFloat(document.getElementById('d_hs').value);
-  const w=parseFloat(document.getElementById('d_w').value);
-  if(isNaN(hs)){ document.getElementById('d_out').innerHTML=''; return; }
+  const v=V();
+  const hs=v.num('d_hs',{min:0, max:20});
+  const w=v.num('d_w',{gt:0, max:MAX_T});
+  if(v.show('d_out')) return;
+  if(hs>=1.5){
+    out('d_out', `<div class="card"><div class="result-grid"><div class="result"><div class="k">${t('result_daf')}</div><div class="v red">—</div></div><div class="result"><div class="k">${t('result_dynamic_load')}</div><div class="v red">—</div></div></div>${warnList([t('daf_blocked')])}</div>`);
+    return;
+  }
   let daf, note;
   if(hs<0.5){ daf=1.10; note=t('daf_note_light'); }
   else if(hs<1.0){ daf=1.20; note=t('daf_note_moderate'); }
-  else if(hs<1.5){ daf=1.40; note=t('daf_note_rough'); }
-  else { daf=1.60; note=t('daf_note_severe'); }
-  const dynamicLoad = w*daf;
-  document.getElementById('d_out').innerHTML = `
+  else { daf=1.40; note=t('daf_note_rough'); }
+  out('d_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_daf')}</div><div class="v">${daf.toFixed(2)}</div></div>
-      <div class="result"><div class="k">${t('result_dynamic_load')}</div><div class="v green">${dynamicLoad.toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_dynamic_load')}</div><div class="v green">${(w*daf).toFixed(2)} t</div></div>
     </div>
     <div class="hint">${note}</div>
-  </div>`;
+  </div>`);
 }
 function gbpForm(){
   return `
   <div class="card">
     <h3>${t('gbp_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_outrigger_load')}</label><input type="number" id="g_w" value="45"></div>
-      <div class="field"><label>${t('label_contact_area')}</label><input type="number" id="g_a" value="1.2"></div>
+      <div class="field"><label>${t('label_outrigger_load')}</label><input type="number" inputmode="decimal" id="g_w" value="45"></div>
+      <div class="field"><label>${t('label_contact_area')}</label><input type="number" inputmode="decimal" id="g_a" value="1.2"></div>
     </div>
-    <div class="field"><label>${t('label_allowable_soil')}</label><input type="number" id="g_s" value="150"></div>
+    <div class="field"><label>${t('label_allowable_soil')}</label><input type="number" inputmode="decimal" id="g_s" value="150"></div>
     <button class="btn" onclick="calcGbp()">${t('btn_calc_gbp')}</button>
   </div>
   <div id="g_out"></div>`;
 }
 function calcGbp(){
-  const w=parseFloat(document.getElementById('g_w').value);
-  const a=parseFloat(document.getElementById('g_a').value);
-  const s=parseFloat(document.getElementById('g_s').value);
-  if(!w||!a){ document.getElementById('g_out').innerHTML=''; return; }
+  const v=V();
+  const w=v.num('g_w',{gt:0, max:MAX_T});
+  const a=v.num('g_a',{gt:0, max:1000});
+  const s=v.num('g_s',{optional:true, gt:0, max:100000});
+  if(v.show('g_out')) return;
   const gbp = (w*9.81*1000)/a/1000;
   const ok = s ? gbp<=s : null;
-  document.getElementById('g_out').innerHTML = `
+  out('g_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_gbp')}</div><div class="v ${ok===false?'red':'green'}">${gbp.toFixed(1)} kPa</div></div>
       <div class="result"><div class="k">${t('result_vs_allowable')}</div><div class="v blue">${s||'—'} kPa</div></div>
     </div>
-    ${ok===false?`<ul class="warn-list"><li>${t('warn_gbp_exceed')}</li></ul>`:''}
-  </div>`;
+    ${ok===false ? warnList([t('warn_gbp_exceed')]) : ''}
+  </div>`);
 }
 
-/* ============================= MORE (ADVANCED) ============================= */
-function viewMore(){
-  const chips = MORE_SUBS().map(s => `<div class="chip ${state.sub.more===s.id?'active':''}" onclick="setSub('more','${s.id}')">${s.label}</div>`).join('');
-  const map = {
-    multicrane: multiCraneForm, tailing: tailingForm, spreader: spreaderForm, padeye: padeyeForm,
-    ddratio: ddRatioForm, slinglength: slingLengthForm, boomclear: boomClearForm,
-    turnmoment: turnMomentForm, loaddist: loadDistForm, cogwizard: cogWizardForm,
-    unitconv: unitConvForm, standards: standardsRefForm
-  };
-  const body = (map[state.sub.more] || multiCraneForm)();
-  return `<div class="chips">${chips}</div>${body}`;
-}
-
-/* --- Multi-Crane Lift Split --- */
+/* ============================= BETA: MULTI-CRANE ============================= */
 function multiCraneForm(){
   return `
   <div class="card">
     <h3>${t('mc_title')}</h3>
-    <div class="field"><label>${t('label_load_weight')}</label><input type="number" id="mc_w" value="60"></div>
+    <div class="field"><label>${t('label_load_weight')}</label><input type="number" inputmode="decimal" id="mc_w" value="60"></div>
     <div class="row2">
-      <div class="field"><label>${t('label_hook_distance')}</label><input type="number" id="mc_l" value="20"></div>
-      <div class="field"><label>${t('label_cg_from_a')}</label><input type="number" id="mc_x" value="8"></div>
+      <div class="field"><label>${t('label_hook_distance')}</label><input type="number" inputmode="decimal" id="mc_l" value="20"></div>
+      <div class="field"><label>${t('label_cg_from_a')}</label><input type="number" inputmode="decimal" id="mc_x" value="8"></div>
     </div>
-    <div class="field"><label>${t('label_margin')}</label><input type="number" id="mc_m" value="15"></div>
+    <div class="field"><label>${t('label_margin')}</label><input type="number" inputmode="decimal" id="mc_m" value="15"></div>
     <button class="btn" onclick="calcMultiCrane()">${t('btn_calc_split')}</button>
     <div class="hint">${t('mc_hint')}</div>
   </div>
   <div id="mc_out"></div>`;
 }
 function calcMultiCrane(){
-  const w=parseFloat(document.getElementById('mc_w').value);
-  const l=parseFloat(document.getElementById('mc_l').value);
-  const x=parseFloat(document.getElementById('mc_x').value);
-  const m=parseFloat(document.getElementById('mc_m').value)||0;
-  if(!w||!l){ document.getElementById('mc_out').innerHTML=''; return; }
-  const loadA = w*(l-x)/l;
-  const loadB = w*x/l;
-  const recoA = loadA*(1+m/100);
-  const recoB = loadB*(1+m/100);
-  document.getElementById('mc_out').innerHTML = `
+  const v=V();
+  const w=v.num('mc_w',{gt:0, max:MAX_T});
+  const l=v.num('mc_l',{gt:0, max:1000});
+  const x=v.num('mc_x',{min:0, max:1000});
+  const m=v.num('mc_m',{min:0, max:100});
+  if(v.ok()) v.check(x<=l, t('err_x_range',{f:fieldLabel('mc_x'), max:l}), ['mc_x']);
+  if(v.show('mc_out')) return;
+  const loadA = w*(l-x)/l, loadB = w*x/l;
+  out('mc_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_load_a')}</div><div class="v">${loadA.toFixed(2)} t</div></div>
       <div class="result"><div class="k">${t('result_load_b')}</div><div class="v">${loadB.toFixed(2)} t</div></div>
-      <div class="result"><div class="k">${t('result_reco_capacity')} A</div><div class="v green">${recoA.toFixed(2)} t</div></div>
-      <div class="result"><div class="k">${t('result_reco_capacity')} B</div><div class="v green">${recoB.toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_reco_capacity')} A</div><div class="v green">${(loadA*(1+m/100)).toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_reco_capacity')} B</div><div class="v green">${(loadB*(1+m/100)).toFixed(2)} t</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
 
-/* --- Tailing / Upending Lift --- */
-function tailingForm(){
-  return `
-  <div class="card">
-    <h3>${t('tl_title')}</h3>
-    <div class="field"><label>${t('label_load_weight')}</label><input type="number" id="tl_w" value="40"></div>
-    <div class="row2">
-      <div class="field"><label>${t('label_cg_dist_pivot')}</label><input type="number" id="tl_cg" value="6"></div>
-      <div class="field"><label>${t('label_tail_dist_pivot')}</label><input type="number" id="tl_t" value="12"></div>
-    </div>
-    <div class="field"><label>${t('label_lift_angle')}</label><input type="number" id="tl_a" value="20"></div>
-    <button class="btn" onclick="calcTailing()">${t('btn_calc_tailing')}</button>
-    <button class="btn secondary" onclick="calcTailingTable()" style="margin-top:8px;">${t('btn_generate_table')}</button>
-    <div class="hint">${t('tl_hint')}</div>
-  </div>
-  <div id="tl_out"></div>
-  <div id="tl_table_out"></div>`;
-}
-function calcTailing(){
-  const w=parseFloat(document.getElementById('tl_w').value);
-  const cg=parseFloat(document.getElementById('tl_cg').value);
-  const tail=parseFloat(document.getElementById('tl_t').value);
-  const a=parseFloat(document.getElementById('tl_a').value);
-  if(!w||!cg||!tail){ document.getElementById('tl_out').innerHTML=''; return; }
-  const tailingLoad = w*(cg/tail)*Math.cos(a*Math.PI/180);
-  const mainLoad = w - tailingLoad*0.15;
-  document.getElementById('tl_out').innerHTML = `
-  <div class="card">
-    <div class="result-grid">
-      <div class="result"><div class="k">${t('result_tailing_load')}</div><div class="v">${Math.max(tailingLoad,0).toFixed(2)} t</div></div>
-      <div class="result"><div class="k">${t('result_main_load')}</div><div class="v blue">${mainLoad.toFixed(2)} t</div></div>
-    </div>
-  </div>`;
-}
-function calcTailingTable(){
-  const w=parseFloat(document.getElementById('tl_w').value);
-  const cg=parseFloat(document.getElementById('tl_cg').value);
-  const tail=parseFloat(document.getElementById('tl_t').value);
-  const out = document.getElementById('tl_table_out');
-  if(!w||!cg||!tail){ out.innerHTML=''; return; }
+/* --- Tailing / Upending: hidden (not registered in TOOLS) until the method is corrected --- */
 
-  const rows = [];
-  for(let a=0; a<=90; a+=10){
-    const af = Math.cos(a*Math.PI/180);
-    const tailing = Math.max(w*(cg/tail)*af, 0);
-    const main = w - tailing*0.15;
-    rows.push({a, tailing, main});
-  }
-  const maxVal = Math.max(...rows.map(r=>Math.max(r.tailing, r.main)), 1);
-
-  const bars = rows.map(r => `
-    <div class="barchart-col">
-      <div class="barchart-bars">
-        <div class="barchart-bar tail" style="height:${(r.tailing/maxVal*130).toFixed(0)}px" title="${r.tailing.toFixed(2)} t"></div>
-        <div class="barchart-bar main" style="height:${(r.main/maxVal*130).toFixed(0)}px" title="${r.main.toFixed(2)} t"></div>
-      </div>
-      <div class="lbl">${r.a}°</div>
-    </div>`).join('');
-
-  const tableRows = rows.map(r => `
-    <tr>
-      <td>${r.a}°</td>
-      <td>${r.tailing.toFixed(2)}</td>
-      <td>${r.main.toFixed(2)}</td>
-    </tr>`).join('');
-
-  out.innerHTML = `
-  <div class="card">
-    <h3 style="margin-bottom:4px;">${t('chart_title')}</h3>
-    <div class="barchart">${bars}</div>
-    <div class="legend-row">
-      <span><span class="legend-dot" style="background:var(--yellow);"></span>${t('result_tailing_load')}</span>
-      <span><span class="legend-dot" style="background:var(--blue);"></span>${t('result_main_load')}</span>
-    </div>
-    <div class="divider"></div>
-    <table class="datatable">
-      <tr><th>${t('table_angle')}</th><th>${t('table_tailing')}</th><th>${t('table_main')}</th></tr>
-      ${tableRows}
-    </table>
-    <div class="hint">${t('tl_hint')}</div>
-  </div>`;
-}
-
-
-/* --- Spreader Beam --- */
+/* ============================= BETA: SPREADER / LIFTING BEAM ============================= */
 function spreaderForm(){
   return `
   <div class="card">
     <h3>${t('sb_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_load_weight')}</label><input type="number" id="sb_w" value="30"></div>
-      <div class="field"><label>${t('label_beam_length')}</label><input type="number" id="sb_l" value="6"></div>
+      <div class="field"><label>${t('label_load_weight')}</label><input type="number" inputmode="decimal" id="sb_w" value="30"></div>
+      <div class="field"><label>${t('label_beam_length')}</label><input type="number" inputmode="decimal" id="sb_l" value="6"></div>
     </div>
-    <div class="field"><label>${t('label_allow_stress')}</label><input type="number" id="sb_s" value="165"></div>
+    <div class="field"><label>${t('label_allow_stress')}</label><input type="number" inputmode="decimal" id="sb_s" value="165"></div>
     <button class="btn" onclick="calcSpreader()">${t('btn_calc_spreader')}</button>
     <div class="hint">${t('sb_hint')}</div>
+    <div class="hint">${t('spreader_note')}</div>
   </div>
   <div id="sb_out"></div>`;
 }
 function calcSpreader(){
-  const w=parseFloat(document.getElementById('sb_w').value);
-  const l=parseFloat(document.getElementById('sb_l').value);
-  const s=parseFloat(document.getElementById('sb_s').value);
-  if(!w||!l){ document.getElementById('sb_out').innerHTML=''; return; }
-  const endReaction = w/2;
+  const v=V();
+  const w=v.num('sb_w',{gt:0, max:MAX_T});
+  const l=v.num('sb_l',{gt:0, max:100});
+  const s=v.num('sb_s',{optional:true, gt:0, max:1000});
+  if(v.show('sb_out')) return;
   const momentKNm = (w*9.81*l)/4;
-  let extra = '';
-  if(s){
-    const zCm3 = (momentKNm*1e6)/s/1e3;
-    extra = `<div class="result"><div class="k">${t('result_req_section')}</div><div class="v green">${zCm3.toFixed(0)} cm³</div></div>`;
-  }
-  document.getElementById('sb_out').innerHTML = `
+  const extra = s ? `<div class="result"><div class="k">${t('result_req_section')}</div><div class="v green">${((momentKNm*1e6)/s/1e3).toFixed(0)} cm³</div></div>` : '';
+  out('sb_out', `
   <div class="card">
     <div class="result-grid">
-      <div class="result"><div class="k">${t('result_end_reaction')}</div><div class="v">${endReaction.toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_end_reaction')}</div><div class="v">${(w/2).toFixed(2)} t</div></div>
       <div class="result"><div class="k">${t('result_max_moment')}</div><div class="v blue">${momentKNm.toFixed(1)} kN·m</div></div>
       ${extra}
     </div>
-  </div>`;
+    <div class="hint">${t('spreader_note')}</div>
+  </div>`);
 }
 
-/* --- Padeye Check --- */
+/* ============================= BETA: PADEYE ============================= */
 function padeyeForm(){
   return `
   <div class="card">
     <h3>${t('pe_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_required_wll')}</label><input type="number" id="pe_w" value="15"></div>
-      <div class="field"><label>${t('label_plate_thickness')}</label><input type="number" id="pe_t" value="25"></div>
+      <div class="field"><label>${t('label_required_wll')}</label><input type="number" inputmode="decimal" id="pe_w" value="15"></div>
+      <div class="field"><label>${t('label_plate_thickness')}</label><input type="number" inputmode="decimal" id="pe_t" value="25"></div>
     </div>
     <div class="row2">
-      <div class="field"><label>${t('label_hole_dia')}</label><input type="number" id="pe_h" value="52"></div>
-      <div class="field"><label>${t('label_pin_dia')}</label><input type="number" id="pe_p" value="50"></div>
+      <div class="field"><label>${t('label_hole_dia')}</label><input type="number" inputmode="decimal" id="pe_h" value="52"></div>
+      <div class="field"><label>${t('label_pin_dia')}</label><input type="number" inputmode="decimal" id="pe_p" value="50"></div>
     </div>
     <div class="row2">
-      <div class="field"><label>${t('label_edge_dist')}</label><input type="number" id="pe_e" value="60"></div>
-      <div class="field"><label>${t('label_plate_width')}</label><input type="number" id="pe_pw" value="180"></div>
+      <div class="field"><label>${t('label_edge_dist')}</label><input type="number" inputmode="decimal" id="pe_e" value="60"></div>
+      <div class="field"><label>${t('label_plate_width')}</label><input type="number" inputmode="decimal" id="pe_pw" value="180"></div>
     </div>
-    <div class="field"><label>${t('label_yield_strength')}</label><input type="number" id="pe_y" value="250"></div>
+    <div class="field"><label>${t('label_yield_strength')}</label><input type="number" inputmode="decimal" id="pe_y" value="250"></div>
     <button class="btn" onclick="calcPadeye()">${t('btn_calc_padeye')}</button>
     <div class="hint">${t('pe_hint')}</div>
   </div>
   <div id="pe_out"></div>`;
 }
 function calcPadeye(){
-  const w=parseFloat(document.getElementById('pe_w').value);
-  const th=parseFloat(document.getElementById('pe_t').value);
-  const hd=parseFloat(document.getElementById('pe_h').value);
-  const pd=parseFloat(document.getElementById('pe_p').value);
-  const ed=parseFloat(document.getElementById('pe_e').value);
-  const pw=parseFloat(document.getElementById('pe_pw').value);
-  const fy=parseFloat(document.getElementById('pe_y').value);
-  if(!w||!th||!hd||!pd||!ed||!pw||!fy){ document.getElementById('pe_out').innerHTML=''; return; }
+  const v=V();
+  const w=v.num('pe_w',{gt:0, max:1000});
+  const th=v.num('pe_t',{gt:0, max:500});
+  const hd=v.num('pe_h',{gt:0, max:1000});
+  const pd=v.num('pe_p',{gt:0, max:1000});
+  const ed=v.num('pe_e',{gt:0, max:2000});
+  const pw=v.num('pe_pw',{gt:0, max:5000});
+  const fy=v.num('pe_y',{min:100, max:1000});
+  if(v.ok()){
+    v.check(hd > pd, t('err_pe_hole'), ['pe_h','pe_p']);
+    v.check(ed > hd/2, t('err_pe_edge'), ['pe_e']);
+    v.check(pw > hd, t('err_pe_width'), ['pe_pw']);
+  }
+  if(v.show('pe_out')) return;
+  const warns=[];
+  if(hd > pd*1.1) warns.push(t('warn_pe_clearance'));
+  warns.push(t('pe_prelim_note'));
   const loadN = w*1000*9.81;
-  const bearingStress = loadN/(pd*th);
-  const allowBearing = 0.9*fy;
-  const tearArea = 2*th*(ed-hd/2);
-  const tearStress = loadN/tearArea;
-  const allowShear = 0.4*fy;
-  const netArea = th*(pw-hd);
-  const tensileStress = loadN/netArea;
-  const allowTensile = 0.6*fy;
+  const bearingStress = loadN/(pd*th), allowBearing = 0.9*fy;
+  const tearStress = loadN/(2*th*(ed-hd/2)), allowShear = 0.4*fy;
+  const tensileStress = loadN/(th*(pw-hd)), allowTensile = 0.6*fy;
   const bU=(bearingStress/allowBearing)*100, tU=(tearStress/allowShear)*100, nU=(tensileStress/allowTensile)*100;
   const overall = Math.max(bU,tU,nU) <= 100;
-  document.getElementById('pe_out').innerHTML = `
+  out('pe_out', `
   <div class="tagcard">
     <div class="diamond" style="background:${overall?'var(--green)':'var(--red)'}"><div class="n" style="font-size:10px;">${overall?t('check_pass'):t('check_fail')}</div></div>
-    <div class="tinfo"><div class="t1">${overall?t('check_pass'):t('check_fail')}</div><div class="t2">${t('pe_title')}</div></div>
+    <div class="tinfo"><div class="t1">${overall?t('check_pass'):t('check_fail')}</div><div class="t2">${t('pe_title')} — ${t('beta_badge')}</div></div>
   </div>
   <div class="card">
     <div class="result-grid">
@@ -2574,17 +3194,18 @@ function calcPadeye(){
       <div class="result"><div class="k">${t('result_tensile_stress')}</div><div class="v">${tensileStress.toFixed(1)} MPa</div></div>
       <div class="result"><div class="k">${t('result_tensile_util')}</div><div class="v ${nU>100?'red':'green'}">${nU.toFixed(0)}%</div></div>
     </div>
-  </div>`;
+    ${warnList(warns)}
+  </div>`);
 }
 
-/* --- Wire Rope D/d Ratio --- */
+/* ============================= BETA: D/d ============================= */
 function ddRatioForm(){
   return `
   <div class="card">
     <h3>${t('dd_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_sheave_dia')}</label><input type="number" id="dd_d" value="500"></div>
-      <div class="field"><label>${t('label_rope_dia')}</label><input type="number" id="dd_r" value="22"></div>
+      <div class="field"><label>${t('label_sheave_dia')}</label><input type="number" inputmode="decimal" id="dd_d" value="500"></div>
+      <div class="field"><label>${t('label_rope_dia')}</label><input type="number" inputmode="decimal" id="dd_r" value="22"></div>
     </div>
     <button class="btn" onclick="calcDdRatio()">${t('btn_calc_dd')}</button>
     <div class="hint">${t('dd_hint')}</div>
@@ -2592,32 +3213,34 @@ function ddRatioForm(){
   <div id="dd_out"></div>`;
 }
 function calcDdRatio(){
-  const D=parseFloat(document.getElementById('dd_d').value);
-  const d=parseFloat(document.getElementById('dd_r').value);
-  if(!D||!d){ document.getElementById('dd_out').innerHTML=''; return; }
+  const v=V();
+  const D=v.num('dd_d',{gt:0, max:10000});
+  const d=v.num('dd_r',{gt:0, max:200});
+  if(v.ok()) v.check(D > d, t('err_dd'), ['dd_d']);
+  if(v.show('dd_out')) return;
   const ratio = D/d;
   let rating, cls;
   if(ratio<16){ rating=t('rating_poor'); cls='red'; }
   else if(ratio<18){ rating=t('rating_acceptable'); cls=''; }
   else if(ratio<24){ rating=t('rating_good'); cls='green'; }
   else { rating=t('rating_excellent'); cls='green'; }
-  document.getElementById('dd_out').innerHTML = `
+  out('dd_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_dd_ratio')}</div><div class="v">${ratio.toFixed(1)} : 1</div></div>
       <div class="result"><div class="k">${t('result_dd_rating')}</div><div class="v ${cls}" style="font-size:12px;">${rating}</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
 
-/* --- Sling Length --- */
+/* ============================= CORE: SLING LENGTH ============================= */
 function slingLengthForm(){
   return `
   <div class="card">
     <h3>${t('sl_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_spread')}</label><input type="number" id="sl_s" value="4"></div>
-      <div class="field"><label>${t('label_headroom')}</label><input type="number" id="sl_h" value="3"></div>
+      <div class="field"><label>${t('label_spread')}</label><input type="number" inputmode="decimal" id="sl_s" value="4"></div>
+      <div class="field"><label>${t('label_headroom')}</label><input type="number" inputmode="decimal" id="sl_h" value="3"></div>
     </div>
     <button class="btn" onclick="calcSlingLength()">${t('btn_calc_slinglen')}</button>
     <div class="hint">${t('sl_hint')}</div>
@@ -2625,34 +3248,40 @@ function slingLengthForm(){
   <div id="sl_out"></div>`;
 }
 function calcSlingLength(){
-  const s=parseFloat(document.getElementById('sl_s').value);
-  const h=parseFloat(document.getElementById('sl_h').value);
-  if(!s||!h){ document.getElementById('sl_out').innerHTML=''; return; }
+  const v=V();
+  const s=v.num('sl_s',{gt:0, max:200});
+  const h=v.num('sl_h',{gt:0, max:200});
+  if(v.show('sl_out')) return;
   const half=s/2;
   const leg=Math.sqrt(h*h+half*half);
   const angle=Math.atan2(h,half)*180/Math.PI;
-  document.getElementById('sl_out').innerHTML = `
+  const warns=[];
+  if(angle<ANGLE_MIN_H) warns.push(t('err_angle_too_low',{min:ANGLE_MIN_H, maxv:90-ANGLE_MIN_H}));
+  else if(angle<30) warns.push(t('warn_angle_below30'));
+  else if(angle<45) warns.push(t('warn_angle_below45'));
+  out('sl_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_leg_length')}</div><div class="v">${leg.toFixed(2)} m</div></div>
       <div class="result"><div class="k">${t('result_resulting_angle')}</div><div class="v blue">${angle.toFixed(1)}°</div></div>
     </div>
-    ${angle<45?`<ul class="warn-list"><li>${t('warn_angle_below45')}</li></ul>`:''}
-  </div>`;
+    <div class="hint">${t('result_angle_used',{h:fmtDeg(angle), v:fmtDeg(90-angle)})}</div>
+    ${warnList(warns)}
+  </div>`);
 }
 
-/* --- Boom Clearance --- */
+/* ============================= BETA: BOOM CLEARANCE ============================= */
 function boomClearForm(){
   return `
   <div class="card">
     <h3>${t('bc_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_pivot_height')}</label><input type="number" id="bc_p" value="3"></div>
-      <div class="field"><label>${t('label_boom_angle')}</label><input type="number" id="bc_a" value="55"></div>
+      <div class="field"><label>${t('label_pivot_height')}</label><input type="number" inputmode="decimal" id="bc_p" value="3"></div>
+      <div class="field"><label>${t('label_boom_angle')}</label><input type="number" inputmode="decimal" id="bc_a" value="55"></div>
     </div>
     <div class="row2">
-      <div class="field"><label>${t('label_obs_distance')}</label><input type="number" id="bc_d" value="15"></div>
-      <div class="field"><label>${t('label_obs_height')}</label><input type="number" id="bc_h" value="10"></div>
+      <div class="field"><label>${t('label_obs_distance')}</label><input type="number" inputmode="decimal" id="bc_d" value="15"></div>
+      <div class="field"><label>${t('label_obs_height')}</label><input type="number" inputmode="decimal" id="bc_h" value="10"></div>
     </div>
     <button class="btn" onclick="calcBoomClear()">${t('btn_calc_boom')}</button>
     <div class="hint">${t('bc_hint')}</div>
@@ -2660,31 +3289,32 @@ function boomClearForm(){
   <div id="bc_out"></div>`;
 }
 function calcBoomClear(){
-  const p=parseFloat(document.getElementById('bc_p').value);
-  const a=parseFloat(document.getElementById('bc_a').value);
-  const d=parseFloat(document.getElementById('bc_d').value);
-  const h=parseFloat(document.getElementById('bc_h').value);
-  if(isNaN(p)||!a||!d||isNaN(h)){ document.getElementById('bc_out').innerHTML=''; return; }
+  const v=V();
+  const p=v.num('bc_p',{min:0, max:200});
+  const a=v.num('bc_a',{gt:0, lt:90});
+  const d=v.num('bc_d',{gt:0, max:500});
+  const h=v.num('bc_h',{min:0, max:500});
+  if(v.show('bc_out')) return;
   const boomHeight = p + d*Math.tan(a*Math.PI/180);
   const clearance = boomHeight - h;
-  document.getElementById('bc_out').innerHTML = `
+  out('bc_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('result_boom_height')}</div><div class="v">${boomHeight.toFixed(2)} m</div></div>
       <div class="result"><div class="k">${t('result_clearance')}</div><div class="v ${clearance<0?'red':clearance<3?'':'green'}">${clearance.toFixed(2)} m</div></div>
     </div>
-    ${clearance<0?`<ul class="warn-list"><li>${t('warn_clearance_negative')}</li></ul>`:''}
-  </div>`;
+    ${clearance<0 ? warnList([t('warn_clearance_negative')]) : ''}
+  </div>`);
 }
 
-/* --- Turning Moment --- */
+/* ============================= BETA: TURNING MOMENT ============================= */
 function turnMomentForm(){
   return `
   <div class="card">
     <h3>${t('tm_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_load_weight')}</label><input type="number" id="tm_w" value="25"></div>
-      <div class="field"><label>${t('label_radius')}</label><input type="number" id="tm_r" value="12"></div>
+      <div class="field"><label>${t('label_load_weight')}</label><input type="number" inputmode="decimal" id="tm_w" value="25"></div>
+      <div class="field"><label>${t('label_radius')}</label><input type="number" inputmode="decimal" id="tm_r" value="12"></div>
     </div>
     <button class="btn" onclick="calcTurnMoment()">${t('btn_calc_turnmoment')}</button>
     <div class="hint">${t('tm_hint')}</div>
@@ -2692,27 +3322,27 @@ function turnMomentForm(){
   <div id="tm_out"></div>`;
 }
 function calcTurnMoment(){
-  const w=parseFloat(document.getElementById('tm_w').value);
-  const r=parseFloat(document.getElementById('tm_r').value);
-  if(!w||!r){ document.getElementById('tm_out').innerHTML=''; return; }
-  const moment = w*r;
-  document.getElementById('tm_out').innerHTML = `
+  const v=V();
+  const w=v.num('tm_w',{gt:0, max:MAX_T});
+  const r=v.num('tm_r',{gt:0, max:500});
+  if(v.show('tm_out')) return;
+  out('tm_out', `
   <div class="card">
     <div class="result-grid">
-      <div class="result"><div class="k">${t('result_turning_moment')}</div><div class="v">${moment.toFixed(1)} t·m</div></div>
+      <div class="result"><div class="k">${t('result_turning_moment')}</div><div class="v">${(w*r).toFixed(1)} t·m</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
 
-/* --- Load Distribution (2 supports) --- */
+/* ============================= CORE: LOAD DISTRIBUTION ============================= */
 function loadDistForm(){
   return `
   <div class="card">
     <h3>${t('ld_title')}</h3>
-    <div class="field"><label>${t('label_load_weight')}</label><input type="number" id="ld_w" value="50"></div>
+    <div class="field"><label>${t('label_load_weight')}</label><input type="number" inputmode="decimal" id="ld_w" value="50"></div>
     <div class="row2">
-      <div class="field"><label>${t('label_support_distance')}</label><input type="number" id="ld_l" value="10"></div>
-      <div class="field"><label>${t('label_load_position')}</label><input type="number" id="ld_x" value="4"></div>
+      <div class="field"><label>${t('label_support_distance')}</label><input type="number" inputmode="decimal" id="ld_l" value="10"></div>
+      <div class="field"><label>${t('label_load_position')}</label><input type="number" inputmode="decimal" id="ld_x" value="4"></div>
     </div>
     <button class="btn" onclick="calcLoadDist()">${t('btn_calc_loaddist')}</button>
     <div class="hint">${t('ld_hint')}</div>
@@ -2720,50 +3350,51 @@ function loadDistForm(){
   <div id="ld_out"></div>`;
 }
 function calcLoadDist(){
-  const w=parseFloat(document.getElementById('ld_w').value);
-  const l=parseFloat(document.getElementById('ld_l').value);
-  const x=parseFloat(document.getElementById('ld_x').value);
-  if(!w||!l){ document.getElementById('ld_out').innerHTML=''; return; }
-  const ra = w*(l-x)/l;
-  const rb = w*x/l;
-  document.getElementById('ld_out').innerHTML = `
+  const v=V();
+  const w=v.num('ld_w',{gt:0, max:MAX_T});
+  const l=v.num('ld_l',{gt:0, max:1000});
+  const x=v.num('ld_x',{min:0, max:1000});
+  if(v.ok()) v.check(x<=l, t('err_x_range',{f:fieldLabel('ld_x'), max:l}), ['ld_x']);
+  if(v.show('ld_out')) return;
+  out('ld_out', `
   <div class="card">
     <div class="result-grid">
-      <div class="result"><div class="k">${t('result_reaction_a')}</div><div class="v">${ra.toFixed(2)} t</div></div>
-      <div class="result"><div class="k">${t('result_reaction_b')}</div><div class="v blue">${rb.toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_reaction_a')}</div><div class="v">${(w*(l-x)/l).toFixed(2)} t</div></div>
+      <div class="result"><div class="k">${t('result_reaction_b')}</div><div class="v blue">${(w*x/l).toFixed(2)} t</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
 
-/* --- CoG Wizard (2-point weighing) --- */
+/* ============================= EXTRAS: CoG WIZARD (2-point weighing) ============================= */
 function cogWizardForm(){
   return `
   <div class="card">
     <h3>${t('cw_title')}</h3>
     <div class="row2">
-      <div class="field"><label>${t('label_reading1')}</label><input type="number" id="cw_r1" value="18"></div>
-      <div class="field"><label>${t('label_reading2')}</label><input type="number" id="cw_r2" value="12"></div>
+      <div class="field"><label>${t('label_reading1')}</label><input type="number" inputmode="decimal" id="cw_r1" value="18"></div>
+      <div class="field"><label>${t('label_reading2')}</label><input type="number" inputmode="decimal" id="cw_r2" value="12"></div>
     </div>
-    <div class="field"><label>${t('label_point_distance')}</label><input type="number" id="cw_l" value="10"></div>
+    <div class="field"><label>${t('label_point_distance')}</label><input type="number" inputmode="decimal" id="cw_l" value="10"></div>
     <button class="btn" onclick="calcCogWizard()">${t('btn_calc_cogwizard')}</button>
     <div class="hint">${t('cw_hint')}</div>
   </div>
   <div id="cw_out"></div>`;
 }
 function calcCogWizard(){
-  const r1=parseFloat(document.getElementById('cw_r1').value);
-  const r2=parseFloat(document.getElementById('cw_r2').value);
-  const l=parseFloat(document.getElementById('cw_l').value);
-  if(!r1||!r2||!l){ document.getElementById('cw_out').innerHTML=''; return; }
+  const v=V();
+  const r1=v.num('cw_r1',{min:0, max:MAX_T});
+  const r2=v.num('cw_r2',{min:0, max:MAX_T});
+  const l=v.num('cw_l',{gt:0, max:1000});
+  if(v.ok()) v.check(r1+r2>0, t('err_gt',{f:t('label_total_weight_cw'), min:0}), ['cw_r1','cw_r2']);
+  if(v.show('cw_out')) return;
   const total = r1+r2;
-  const cogDist = (r2/total)*l;
-  document.getElementById('cw_out').innerHTML = `
+  out('cw_out', `
   <div class="card">
     <div class="result-grid">
       <div class="result"><div class="k">${t('label_total_weight_cw')}</div><div class="v">${total.toFixed(2)} t</div></div>
-      <div class="result"><div class="k">${t('result_cog_from_p1')}</div><div class="v green">${cogDist.toFixed(3)} m</div></div>
+      <div class="result"><div class="k">${t('result_cog_from_p1')}</div><div class="v green">${((r2/total)*l).toFixed(3)} m</div></div>
     </div>
-  </div>`;
+  </div>`);
 }
 
 /* --- Unit Converter --- */
@@ -2809,22 +3440,22 @@ function swapUcUnits(){
   calcUnitConv();
 }
 function calcUnitConv(){
-  const val = parseFloat(document.getElementById('uc_val').value);
   const from = document.getElementById('uc_from').value;
   const to = document.getElementById('uc_to').value;
   ucState.from = from; ucState.to = to;
-  const out = document.getElementById('uc_out');
-  if(isNaN(val)){ out.innerHTML=''; return; }
+  const v = V();
+  const nonNeg = ucState.category==='weight' || ucState.category==='length';
+  const val = v.num('uc_val', nonNeg ? {min:0, max:1e9} : {min:-1e9, max:1e9});
+  if(v.show('uc_out')) return;
   const data = UNIT_DATA[ucState.category].units;
-  const base = val * data[from];
-  const result = base / data[to];
-  out.innerHTML = `
+  const result = (val * data[from]) / data[to];
+  out('uc_out', `
   <div class="card">
     <div class="result" style="text-align:center;">
       <div class="k">${t('result_converted')}</div>
-      <div class="v" style="font-size:20px;">${parseFloat(result.toFixed(6))} ${to}</div>
+      <div class="v" style="font-size:20px;">${parseFloat(result.toPrecision(8))} ${to}</div>
     </div>
-  </div>`;
+  </div>`);
 }
 
 /* --- Standard References --- */
@@ -2863,46 +3494,19 @@ function closeCalcModalOnBackdrop(evt){
 }
 
 /* ============================= ALL CALCULATORS DRAWER ============================= */
-let drawerExpanded = { ai:true, rigging:true, crane:true, steel:true, offshore:true, more:true };
+let drawerExpanded = { core:true, extras:true, beta:true };
 
 function CALC_CATEGORIES(){
+  const item = (id) => ({label:t(TOOLS[id].label), beta:TOOLS[id].group==='beta', go:()=>openTool(id)});
   return [
-    { id:'ai', cls:'cat-purple', icon:'🤖', name:t('cat_ai'), items:[
-        {label:t('nav_ai'), go:()=>{ setTab('ai'); }},
-        {label:t('btn_scientific_calc'), go:()=>{ setTab('ai'); openCalcModal(); }}
+    { id:'core', cls:'cat-rigging', icon:'🔗', name:groupTitle('core'), items: toolsIn('core').map(item) },
+    { id:'extras', cls:'cat-steel', icon:'🧰', name:groupTitle('extras'), items: [
+        ...toolsIn('extras').map(item),
+        {label:t('btn_scientific_calc'), go:()=>{ openCalcModal(); }}
       ]},
-    { id:'rigging', cls:'cat-rigging', icon:'🔗', name:t('cat_rigging'), items:[
-        {label:t('chip_sling'), go:()=>{ setTab('rigging'); setSub('rigging','sling'); }},
-        {label:t('chip_slinglength'), go:()=>{ setTab('more'); setSub('more','slinglength'); }},
-        {label:t('chip_shackle'), go:()=>{ setTab('rigging'); setSub('rigging','shackle'); }},
-        {label:t('chip_ddratio'), go:()=>{ setTab('more'); setSub('more','ddratio'); }},
-        {label:t('chip_padeye'), go:()=>{ setTab('more'); setSub('more','padeye'); }},
-        {label:t('chip_spreader'), go:()=>{ setTab('more'); setSub('more','spreader'); }},
-        {label:t('chip_loaddist'), go:()=>{ setTab('more'); setSub('more','loaddist'); }},
-        {label:t('chip_cog'), go:()=>{ setTab('rigging'); setSub('rigging','cog'); }},
-        {label:t('chip_cogwizard'), go:()=>{ setTab('more'); setSub('more','cogwizard'); }}
-      ]},
-    { id:'crane', cls:'cat-crane', icon:'🏗️', name:t('cat_crane'), items:[
-        {label:t('chip_crane'), go:()=>{ setTab('rigging'); setSub('rigging','crane'); }},
-        {label:t('chip_gbp'), go:()=>{ setTab('offshore'); setSub('offshore','gbp'); }},
-        {label:t('chip_boomclear'), go:()=>{ setTab('more'); setSub('more','boomclear'); }},
-        {label:t('chip_turnmoment'), go:()=>{ setTab('more'); setSub('more','turnmoment'); }},
-        {label:t('chip_multicrane'), go:()=>{ setTab('more'); setSub('more','multicrane'); }},
-        {label:t('chip_tailing'), go:()=>{ setTab('more'); setSub('more','tailing'); }}
-      ]},
-    { id:'steel', cls:'cat-steel', icon:'🧱', name:t('cat_steel'), items:[
-        {label:t('chip_pipe'), go:()=>{ setTab('steel'); setSub('steel','pipe'); }},
-        {label:t('chip_plate'), go:()=>{ setTab('steel'); setSub('steel','plate'); }},
-        {label:t('chip_roundbar'), go:()=>{ setTab('steel'); setSub('steel','roundbar'); }},
-        {label:t('chip_beam'), go:()=>{ setTab('steel'); setSub('steel','beam'); }}
-      ]},
-    { id:'offshore', cls:'cat-offshore', icon:'⚓', name:t('cat_offshore'), items:[
-        {label:t('chip_wind'), go:()=>{ setTab('offshore'); setSub('offshore','wind'); }},
-        {label:t('chip_daf'), go:()=>{ setTab('offshore'); setSub('offshore','daf'); }}
-      ]},
-    { id:'more', cls:'cat-more', icon:'⚙️', name:t('cat_more'), items:[
-        {label:t('chip_unitconv'), go:()=>{ setTab('more'); setSub('more','unitconv'); }},
-        {label:t('chip_standards'), go:()=>{ setTab('more'); setSub('more','standards'); }}
+    { id:'beta', cls:'cat-more', icon:'🧪', name:groupTitle('beta'), items: [
+        {label:t('chip_ai_parser'), beta:true, go:()=>openTool('ai')},
+        ...toolsIn('beta').map(item)
       ]}
   ];
 }
@@ -2920,7 +3524,7 @@ function renderDrawer(){
       <div class="cat-items">
         ${cat.items.map((item,i)=>`
           <div class="cat-item" onclick="navigateFromDrawer('${cat.id}',${i})">
-            <span class="cat-item-dot"></span>${item.label}
+            <span class="cat-item-dot"></span>${item.label}${item.beta?' '+betaBadge():''}
           </div>`).join('')}
       </div>` : ''}
     </div>`).join('');
@@ -2931,8 +3535,8 @@ function toggleCategory(id){
 }
 function navigateFromDrawer(catId, itemIdx){
   const cat = CALC_CATEGORIES().find(c=>c.id===catId);
-  if(cat && cat.items[itemIdx]) cat.items[itemIdx].go();
   closeDrawer();
+  if(cat && cat.items[itemIdx]) cat.items[itemIdx].go();
 }
 function openDrawer(){
   document.getElementById('drawerTitleText').textContent = t('nav_more_calc');
@@ -2946,13 +3550,14 @@ function closeDrawerOnBackdrop(evt){
   if(evt.target.id === 'drawerOverlay') closeDrawer();
 }
 
+document.documentElement.lang = state.lang;
 document.getElementById('brandSub').textContent = t('brand_sub');
 renderLangMenu();
 renderNav();
 setScreenTitle();
 render();
-runAI();
 renderFooter();
+showAckIfNeeded();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -2960,6 +3565,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
 </body>
 </html>
 
