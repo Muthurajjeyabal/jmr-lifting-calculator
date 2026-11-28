@@ -1,13 +1,23 @@
 // JMR Lifting Calculator — offline-first service worker
+// v5: Noto Sans Tamil/Devanagari self-hosted; design polish.
+// v4: official JMR Lifting logo, favicon and PWA icons from jmrlifting.com.
+// v3 (v1 launch fixes): privacy.html + apple-touch-icon precached.
 // v2: network-first for the app HTML (so updates appear immediately when
 // online, without needing to clear cache), cache-first for static icons
 // (which rarely change). Falls back to cache whenever there's no network,
 // so the app still works completely offline.
-const CACHE_NAME = 'jmr-lifting-calculator-v2';
+const CACHE_NAME = 'jmr-lifting-calculator-v5';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
+  './privacy.html',
+  './assets/logo.svg',
+  './assets/logo-on-light.svg',
+  './fonts/NotoSansTamil.woff2',
+  './fonts/NotoSansDevanagari.woff2',
+  './icons/favicon.svg',
+  './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png'
