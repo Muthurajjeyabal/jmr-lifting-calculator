@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — JMR Lifting Calculator</title>
 <style>
+  @font-face{font-family:NotoSansTamil;font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/NotoSansTamil.woff2') format('woff2');unicode-range:U+0B80-0BFF;}
+  @font-face{font-family:NotoSansDevanagari;font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/NotoSansDevanagari.woff2') format('woff2');unicode-range:U+0900-097F,U+A8E0-A8FF;}
   body{
     background:#12151A; color:#F1EFE6;
     font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
     max-width:720px; margin:0 auto; padding:32px 20px 60px;
     line-height:1.6;
   }
+  body.lang-ta{font-family:NotoSansTamil,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;}
+  body.lang-hi{font-family:NotoSansDevanagari,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;}
   h1{color:#FFC93C; font-size:24px; margin-bottom:4px;}
   .updated{color:#8B94A3; font-size:13px; margin-bottom:32px;}
   h2{color:#FFC93C; font-size:17px; margin-top:32px; margin-bottom:10px;}
@@ -23,19 +27,27 @@
   }
   .highlight p{margin:0;}
   footer{margin-top:48px; padding-top:20px; border-top:1px solid #2C3440; color:#8B94A3; font-size:12.5px;}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
+  .langs button{
+    background:#1B2027;color:#F1EFE6;border:1px solid #2C3440;border-radius:999px;
+    padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;
+  }
+  .langs button[aria-pressed="true"]{background:#FF6A1A;border-color:#FF6A1A;color:#0a0a0b;font-weight:600;}
 </style>
 </head>
 <body>
-  <p style="margin:0 0 16px;"><a href="index.html">&larr; Back to JMR Lifting Calculator</a></p>
-  <h1>Privacy Policy</h1>
-  <div class="updated">Last updated: November 2026</div>
+  <p style="margin:0 0 16px;"><a id="backLink" href="index.html">&larr; Back to JMR Lifting Calculator</a></p>
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+  <h1 id="docTitle">Privacy Policy</h1>
+  <div class="updated" id="updated">Last updated: 29 November 2026</div>
 
   <div class="highlight">
-    <p><strong>Short version:</strong> JMR Lifting Calculator does not collect, store, transmit, or share any personal data. The app runs entirely on your device and works fully offline.</p>
+    <p id="short"><strong>Short version:</strong> JMR Lifting Calculator does not collect, store, transmit, or share any personal data. The website, the installable web app and the Android app all run entirely on your device and work fully offline.</p>
   </div>
 
+  <div id="body">
   <h2>1. Who we are</h2>
-  <p>JMR Lifting Calculator ("the App") is an engineering calculator suite for lifting, rigging, steel, and offshore calculations, published by JMR Lifting Solutions &amp; Engineering.</p>
+  <p>JMR Lifting Calculator ("the App") is an engineering calculator suite for lifting, rigging, steel, and offshore calculations, published by JMR Lifting Solutions &amp; Engineering. It is available as a website and Progressive Web App, and as an Android app on Google Play.</p>
 
   <h2>2. Data collection</h2>
   <p>The App does <strong>not</strong> collect any personal or usage data. Specifically, the App does not:</p>
@@ -45,33 +57,262 @@
     <li>Use analytics, tracking pixels, or advertising identifiers</li>
     <li>Send any data to remote servers — all calculations run locally on your device</li>
     <li>Use cookies or similar tracking technologies</li>
-    <li>Store anything about you. The only things saved on your device (in the browser's local storage) are your language choice and the fact that you accepted the safety notice. They never leave your device and you can clear them by clearing the app's data.</li>
     <li>Share, sell, or transfer any information to third parties, because none is collected</li>
   </ul>
+  <p>The only things saved on your device are your language choice and the fact that you accepted the safety notice. They are stored in the browser's local storage (on the website or web app) or in the Android app's on-device storage. They never leave your device. You can clear them by clearing the site or app data, or by uninstalling the Android app.</p>
 
-  <h2>3. How the App works offline</h2>
-  <p>All engineering calculations (sling tension, crane utilization, padeye checks, steel weights, and all other tools) are computed directly on your device using built-in formulas. No internet connection or external server is contacted to perform a calculation. The App is installable as a Progressive Web App and functions fully without network access after installation.</p>
+  <h2>3. The Android app</h2>
+  <p>The Android app of the same name collects no data, requests no permissions, and works fully offline. Every file is bundled inside the app, so it does not need (and does not request) internet access. Like the website, it stores only the language choice and the safety-notice acceptance on the device. Those values never leave the device.</p>
 
-  <h2>4. Permissions</h2>
-  <p>The App does not request access to your camera, contacts, location, microphone, storage, or any other device permission beyond what is required to install and display the app itself.</p>
+  <h2>4. How the App works offline</h2>
+  <p>All engineering calculations (sling tension, crane utilization, padeye checks, steel weights, and all other tools) are computed directly on your device using built-in formulas. No internet connection or external server is contacted to perform a calculation. The website is installable as a Progressive Web App and functions fully without network access after installation. The Android app works offline from the first launch.</p>
 
-  <h2>5. Children's privacy</h2>
+  <h2>5. Permissions</h2>
+  <p>The web app does not request access to your camera, contacts, location, microphone, storage, or any other device permission beyond what is required to install and display the app itself. The Android app requests no permissions at all.</p>
+
+  <h2>6. Children's privacy</h2>
   <p>The App is a professional engineering tool intended for lifting, rigging, and crane industry professionals. It is not directed at children, and it does not knowingly collect information from anyone, including children, because it collects no information at all.</p>
 
-  <h2>6. Third-party services</h2>
-  <p>The App does not integrate any third-party analytics, advertising, or data-processing services. If you access this policy or the App through GitHub Pages, GitHub's own hosting may log standard, anonymized web server access information (such as IP address) as part of normal web hosting; this is governed by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's Privacy Statement</a> and is outside the App's control.</p>
+  <h2>7. Third-party services</h2>
+  <p>The App does not integrate any third-party analytics, advertising, or data-processing services. If you access this policy or the website through GitHub Pages, GitHub's own hosting may log standard, anonymized web server access information (such as IP address) as part of normal web hosting; this is governed by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's Privacy Statement</a> and is outside the App's control. The Android app does not contact GitHub or any other server.</p>
 
-  <h2>7. Engineering disclaimer</h2>
+  <h2>8. Engineering disclaimer</h2>
   <p>This App provides preliminary engineering estimates for reference only. It does not store, transmit, or evaluate the accuracy of any values you enter — all inputs and results exist only in your device's memory during use and are cleared when you close or reload the App (only the language choice and the safety-notice acceptance are kept on the device). Final lift plans must always be reviewed and approved by a certified Rigger or Qualified Engineer.</p>
 
-  <h2>8. Changes to this policy</h2>
+  <h2>9. Changes to this policy</h2>
   <p>If this policy changes, the updated version will be posted at this same URL with a revised "Last updated" date. Continued use of the App after a change constitutes acceptance of the revised policy.</p>
 
-  <h2>9. Contact</h2>
-  <p>For questions about this privacy policy, please contact: <a href="mailto:contact@jmrlifting.com">contact@jmrlifting.com</a></p>
+  <h2>10. Contact</h2>
+  <p>For questions about this privacy policy, please contact: <a href="mailto:muthurajjeyabal@gmail.com">muthurajjeyabal@gmail.com</a><br>Website: <a href="https://jmrlifting.com" target="_blank" rel="noopener">jmrlifting.com</a></p>
+  </div>
 
   <footer>
     JMR Lifting Solutions &amp; Engineering — JMR Lifting Calculator
   </footer>
+<script>
+const LANGS = [
+  {id:'ta', native:'தமிழ்'},
+  {id:'en', native:'English'},
+  {id:'pt', native:'Português'},
+  {id:'fr', native:'Français'},
+  {id:'hi', native:'हिन्दी'}
+];
+const I18N = {
+en:{
+  pageTitle:"Privacy Policy — JMR Lifting Calculator",
+  back:"← Back to JMR Lifting Calculator",
+  h1:"Privacy Policy",
+  updated:"Last updated: 29 November 2026",
+  short:"<strong>Short version:</strong> JMR Lifting Calculator does not collect, store, transmit, or share any personal data. The website, the installable web app and the Android app all run entirely on your device and work fully offline.",
+  body:
+`<h2>1. Who we are</h2>
+<p>JMR Lifting Calculator ("the App") is an engineering calculator suite for lifting, rigging, steel, and offshore calculations, published by JMR Lifting Solutions &amp; Engineering. It is available as a website and Progressive Web App, and as an Android app on Google Play.</p>
+<h2>2. Data collection</h2>
+<p>The App does <strong>not</strong> collect any personal or usage data. Specifically, the App does not:</p>
+<ul>
+<li>Require account creation, sign-in, or any personal identification</li>
+<li>Collect names, email addresses, phone numbers, or location data</li>
+<li>Use analytics, tracking pixels, or advertising identifiers</li>
+<li>Send any data to remote servers — all calculations run locally on your device</li>
+<li>Use cookies or similar tracking technologies</li>
+<li>Share, sell, or transfer any information to third parties, because none is collected</li>
+</ul>
+<p>The only things saved on your device are your language choice and the fact that you accepted the safety notice. They are stored in the browser's local storage (on the website or web app) or in the Android app's on-device storage. They never leave your device. You can clear them by clearing the site or app data, or by uninstalling the Android app.</p>
+<h2>3. The Android app</h2>
+<p>The Android app of the same name collects no data, requests no permissions, and works fully offline. Every file is bundled inside the app, so it does not need (and does not request) internet access. Like the website, it stores only the language choice and the safety-notice acceptance on the device. Those values never leave the device.</p>
+<h2>4. How the App works offline</h2>
+<p>All engineering calculations (sling tension, crane utilization, padeye checks, steel weights, and all other tools) are computed directly on your device using built-in formulas. No internet connection or external server is contacted to perform a calculation. The website is installable as a Progressive Web App and functions fully without network access after installation. The Android app works offline from the first launch.</p>
+<h2>5. Permissions</h2>
+<p>The web app does not request access to your camera, contacts, location, microphone, storage, or any other device permission beyond what is required to install and display the app itself. The Android app requests no permissions at all.</p>
+<h2>6. Children's privacy</h2>
+<p>The App is a professional engineering tool intended for lifting, rigging, and crane industry professionals. It is not directed at children, and it does not knowingly collect information from anyone, including children, because it collects no information at all.</p>
+<h2>7. Third-party services</h2>
+<p>The App does not integrate any third-party analytics, advertising, or data-processing services. If you access this policy or the website through GitHub Pages, GitHub's own hosting may log standard, anonymized web server access information (such as IP address) as part of normal web hosting; this is governed by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's Privacy Statement</a> and is outside the App's control. The Android app does not contact GitHub or any other server.</p>
+<h2>8. Engineering disclaimer</h2>
+<p>This App provides preliminary engineering estimates for reference only. It does not store, transmit, or evaluate the accuracy of any values you enter — all inputs and results exist only in your device's memory during use and are cleared when you close or reload the App (only the language choice and the safety-notice acceptance are kept on the device). Final lift plans must always be reviewed and approved by a certified Rigger or Qualified Engineer.</p>
+<h2>9. Changes to this policy</h2>
+<p>If this policy changes, the updated version will be posted at this same URL with a revised "Last updated" date. Continued use of the App after a change constitutes acceptance of the revised policy.</p>
+<h2>10. Contact</h2>
+<p>For questions about this privacy policy, please contact: <a href="mailto:muthurajjeyabal@gmail.com">muthurajjeyabal@gmail.com</a><br>Website: <a href="https://jmrlifting.com" target="_blank" rel="noopener">jmrlifting.com</a></p>`
+},
+ta:{
+  pageTitle:"தனியுரிமைக் கொள்கை — JMR லிஃப்டிங் கால்குலேட்டர்",
+  back:"← JMR லிஃப்டிங் கால்குலேட்டருக்குத் திரும்பு",
+  h1:"தனியுரிமைக் கொள்கை",
+  updated:"கடைசியாகப் புதுப்பித்தது: 29 நவம்பர் 2026",
+  short:"<strong>சுருக்கம்:</strong> JMR லிஃப்டிங் கால்குலேட்டர் எந்தத் தனிப்பட்ட தரவையும் சேகரிக்கவோ, சேமிக்கவோ, அனுப்பவோ அல்லது பகிரவோ இல்லை. இணையதளம், நிறுவக்கூடிய வலை ஆப் மற்றும் ஆண்ட்ராய்டு ஆப் அனைத்தும் உங்கள் சாதனத்திலேயே இயங்கி, முழுவதும் ஆஃப்லைனில் வேலை செய்கின்றன.",
+  body:
+`<h2>1. நாங்கள் யார்</h2>
+<p>JMR லிஃப்டிங் கால்குலேட்டர் ("ஆப்") என்பது லிஃப்டிங், ரிக்கிங், ஸ்டீல் மற்றும் ஆஃப்ஷோர் கணக்கீடுகளுக்கான ஒரு பொறியியல் கால்குலேட்டர் தொகுப்பு. இதை வெளியிடுவது JMR Lifting Solutions &amp; Engineering. இது இணையதளம் மற்றும் Progressive Web App ஆகவும், Google Play-இல் ஆண்ட்ராய்டு ஆப்பாகவும் கிடைக்கிறது.</p>
+<h2>2. தரவு சேகரிப்பு</h2>
+<p>ஆப் எந்தத் தனிப்பட்ட தரவையும் அல்லது பயன்பாட்டுத் தரவையும் சேகரிப்பதில்லை. குறிப்பாக, ஆப்:</p>
+<ul>
+<li>கணக்கு உருவாக்கம், உள்நுழைவு அல்லது எந்தத் தனிப்பட்ட அடையாளத்தையும் கேட்பதில்லை</li>
+<li>பெயர், மின்னஞ்சல், தொலைபேசி எண் அல்லது இருப்பிடத் தரவைச் சேகரிப்பதில்லை</li>
+<li>பகுப்பாய்வு, கண்காணிப்பு பிக்சல்கள் அல்லது விளம்பர அடையாளங்காட்டிகளைப் பயன்படுத்துவதில்லை</li>
+<li>எந்தத் தரவையும் தொலை சேவையகங்களுக்கு அனுப்புவதில்லை — எல்லாக் கணக்கீடுகளும் உங்கள் சாதனத்திலேயே நடக்கும்</li>
+<li>குக்கீகள் அல்லது இதே போன்ற கண்காணிப்பு தொழில்நுட்பங்களைப் பயன்படுத்துவதில்லை</li>
+<li>எந்தத் தகவலையும் மூன்றாம் தரப்பினரிடம் பகிரவோ, விற்கவோ, மாற்றவோ இல்லை, ஏனெனில் எதுவும் சேகரிக்கப்படுவதில்லை</li>
+</ul>
+<p>உங்கள் சாதனத்தில் சேமிக்கப்படுவை இரண்டு மட்டுமே: நீங்கள் தேர்ந்தெடுத்த மொழி, மற்றும் பாதுகாப்பு அறிவிப்பை ஏற்றுக்கொண்டீர்கள் என்பது. இவை இணையதளம் அல்லது வலை ஆப்பில் உலாவியின் local storage-இலும், ஆண்ட்ராய்டு ஆப்பின் உள்ளகச் சேமிப்பிலும் வைக்கப்படும். இவை உங்கள் சாதனத்தை விட்டு வெளியே செல்லாது. தளம் அல்லது ஆப் தரவை அழிப்பதன் மூலமோ, ஆண்ட்ராய்டு ஆப்பை நீக்குவதன் மூலமோ இவற்றை அழிக்கலாம்.</p>
+<h2>3. ஆண்ட்ராய்டு ஆப்</h2>
+<p>அதே பெயரில் உள்ள ஆண்ட்ராய்டு ஆப் எந்தத் தரவையும் சேகரிப்பதில்லை, எந்த அனுமதியும் கேட்பதில்லை, முழுவதும் ஆஃப்லைனில் வேலை செய்கிறது. எல்லாக் கோப்புகளும் ஆப்பிற்குள்ளேயே அடங்கியுள்ளதால், இணைய அணுகல் தேவையில்லை (கேட்கப்படுவதும் இல்லை). இணையதளத்தைப் போலவே, சாதனத்தில் மொழித் தேர்வையும் பாதுகாப்பு அறிவிப்பு ஏற்பையும் மட்டுமே சேமிக்கிறது. அவை சாதனத்தை விட்டு வெளியே செல்லாது.</p>
+<h2>4. ஆப் ஆஃப்லைனில் எப்படி வேலை செய்கிறது</h2>
+<p>எல்லாப் பொறியியல் கணக்கீடுகளும் (ஸ்லிங் டென்ஷன், கிரேன் பயன்பாடு, பேடை சோதனைகள், ஸ்டீல் எடை மற்றும் பிற கருவிகள்) உள்ளமைந்த சூத்திரங்களைக் கொண்டு உங்கள் சாதனத்திலேயே கணக்கிடப்படுகின்றன. கணக்கீட்டைச் செய்ய இணைய இணைப்பு அல்லது வெளி சேவையகம் தொடர்பு கொள்ளப்படுவதில்லை. இணையதளத்தை Progressive Web App ஆக நிறுவலாம்; நிறுவிய பிறகு இணையம் இல்லாமலேயே முழுமையாக வேலை செய்யும். ஆண்ட்ராய்டு ஆப் முதல் திறப்பிலேயே ஆஃப்லைனில் வேலை செய்யும்.</p>
+<h2>5. அனுமதிகள்</h2>
+<p>வலை ஆப், ஆப்பை நிறுவி காட்டுவதற்குத் தேவையானதைத் தவிர, கேமரா, தொடர்புகள், இருப்பிடம், மைக்ரோஃபோன், சேமிப்பகம் அல்லது பிற சாதன அனுமதிகளைக் கேட்பதில்லை. ஆண்ட்ராய்டு ஆப் எந்த அனுமதியும் கேட்பதில்லை.</p>
+<h2>6. குழந்தைகளின் தனியுரிமை</h2>
+<p>இந்த ஆப் லிஃப்டிங், ரிக்கிங் மற்றும் கிரேன் துறை நிபுணர்களுக்கான ஒரு தொழில்முறை பொறியியல் கருவி. இது குழந்தைகளை இலக்காகக் கொண்டதல்ல. எந்தத் தகவலையும் சேகரிக்காததால், குழந்தைகள் உட்பட யாரிடமிருந்தும் தகவல் சேகரிக்கப்படுவதில்லை.</p>
+<h2>7. மூன்றாம் தரப்பு சேவைகள்</h2>
+<p>ஆப் எந்த மூன்றாம் தரப்பு பகுப்பாய்வு, விளம்பரம் அல்லது தரவுச் செயலாக்க சேவைகளையும் இணைப்பதில்லை. இந்தக் கொள்கையையோ இணையதளத்தையோ GitHub Pages வழியாகப் பார்த்தால், இயல்பான வலை ஹோஸ்டிங்கின் ஒரு பகுதியாக GitHub தரப்படுத்தப்பட்ட, அடையாளம் நீக்கப்பட்ட சேவையக அணுகல் தகவலை (எ.கா. IP முகவரி) பதிவு செய்யலாம்; இது <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub-இன் தனியுரிமை அறிக்கையால்</a> நிர்வகிக்கப்படுகிறது, ஆப்பின் கட்டுப்பாட்டில் இல்லை. ஆண்ட்ராய்டு ஆப் GitHub-ஐயோ வேறு எந்தச் சேவையகத்தையோ தொடர்பு கொள்ளாது.</p>
+<h2>8. பொறியியல் பொறுப்புத் துறப்பு</h2>
+<p>இந்த ஆப் ஆரம்ப பொறியியல் மதிப்பீடுகளைக் குறிப்புக்காக மட்டுமே தருகிறது. நீங்கள் உள்ளிடும் மதிப்புகளின் துல்லியத்தை இது சேமிப்பதோ, அனுப்புவதோ, மதிப்பிடுவதோ இல்லை — உள்ளீடுகளும் முடிவுகளும் பயன்பாட்டின்போது மட்டுமே சாதன நினைவகத்தில் இருக்கும், ஆப்பை மூடியோ மீளேற்றியோ அவை அழியும் (மொழித் தேர்வும் பாதுகாப்பு அறிவிப்பு ஏற்பும் மட்டுமே சாதனத்தில் இருக்கும்). இறுதி லிஃப்ட் திட்டங்கள் எப்போதும் சான்றளிக்கப்பட்ட ரிகர் அல்லது தகுதியான பொறியாளரால் மதிப்பாய்வு செய்யப்பட்டு அங்கீகரிக்கப்பட வேண்டும்.</p>
+<h2>9. இந்தக் கொள்கையில் மாற்றங்கள்</h2>
+<p>இந்தக் கொள்கை மாறினால், புதுப்பிக்கப்பட்ட பதிப்பு இதே URL-இல், திருத்தப்பட்ட "கடைசியாகப் புதுப்பித்தது" தேதியுடன் வெளியிடப்படும். மாற்றத்திற்குப் பிறகு ஆப்பைத் தொடர்ந்து பயன்படுத்துவது திருத்தப்பட்ட கொள்கையை ஏற்றுக்கொள்வதாகும்.</p>
+<h2>10. தொடர்பு</h2>
+<p>இந்தத் தனியுரிமைக் கொள்கை குறித்த கேள்விகளுக்கு: <a href="mailto:muthurajjeyabal@gmail.com">muthurajjeyabal@gmail.com</a><br>இணையதளம்: <a href="https://jmrlifting.com" target="_blank" rel="noopener">jmrlifting.com</a></p>`
+},
+hi:{
+  pageTitle:"गोपनीयता नीति — JMR लिफ्टिंग कैलकुलेटर",
+  back:"← JMR लिफ्टिंग कैलकुलेटर पर वापस जाएँ",
+  h1:"गोपनीयता नीति",
+  updated:"अंतिम अपडेट: 29 नवंबर 2026",
+  short:"<strong>संक्षेप में:</strong> JMR लिफ्टिंग कैलकुलेटर किसी भी व्यक्तिगत डेटा को एकत्र, संग्रहीत, भेजता या साझा नहीं करता। वेबसाइट, इंस्टॉल करने योग्य वेब ऐप और Android ऐप सभी पूरी तरह आपके डिवाइस पर चलते हैं और पूरी तरह ऑफ़लाइन काम करते हैं।",
+  body:
+`<h2>1. हम कौन हैं</h2>
+<p>JMR लिफ्टिंग कैलकुलेटर ("ऐप") लिफ्टिंग, रिगिंग, स्टील और ऑफशोर गणनाओं के लिए एक इंजीनियरिंग कैलकुलेटर सूट है, जिसे JMR Lifting Solutions &amp; Engineering प्रकाशित करता है। यह वेबसाइट और Progressive Web App के रूप में, तथा Google Play पर Android ऐप के रूप में उपलब्ध है।</p>
+<h2>2. डेटा संग्रह</h2>
+<p>ऐप कोई व्यक्तिगत या उपयोग डेटा एकत्र <strong>नहीं</strong> करता। विशेष रूप से, ऐप:</p>
+<ul>
+<li>खाता बनाने, साइन-इन या कोई व्यक्तिगत पहचान नहीं माँगता</li>
+<li>नाम, ईमेल, फ़ोन नंबर या लोकेशन डेटा एकत्र नहीं करता</li>
+<li>एनालिटिक्स, ट्रैकिंग पिक्सेल या विज्ञापन पहचानकर्ताओं का उपयोग नहीं करता</li>
+<li>किसी रिमोट सर्वर पर कोई डेटा नहीं भेजता — सभी गणनाएँ आपके डिवाइस पर स्थानीय रूप से चलती हैं</li>
+<li>कुकीज़ या समान ट्रैकिंग तकनीकों का उपयोग नहीं करता</li>
+<li>किसी तीसरे पक्ष के साथ कोई जानकारी साझा, बेचता या स्थानांतरित नहीं करता, क्योंकि कोई जानकारी एकत्र ही नहीं होती</li>
+</ul>
+<p>डिवाइस पर केवल दो चीज़ें सहेजी जाती हैं: आपकी भाषा पसंद, और यह कि आपने सुरक्षा सूचना स्वीकार कर ली है। ये वेबसाइट या वेब ऐप में ब्राउज़र की local storage में, और Android ऐप की ऑन-डिवाइस स्टोरेज में रहती हैं। ये आपके डिवाइस से बाहर नहीं जातीं। साइट या ऐप डेटा साफ़ करके, या Android ऐप अनइंस्टॉल करके इन्हें मिटा सकते हैं।</p>
+<h2>3. Android ऐप</h2>
+<p>इसी नाम का Android ऐप कोई डेटा एकत्र नहीं करता, कोई अनुमति नहीं माँगता, और पूरी तरह ऑफ़लाइन काम करता है। हर फ़ाइल ऐप के अंदर ही बंडल है, इसलिए इसे इंटरनेट एक्सेस की ज़रूरत नहीं है (और वह माँगता भी नहीं)। वेबसाइट की तरह, यह डिवाइस पर केवल भाषा पसंद और सुरक्षा-सूचना की स्वीकृति सहेजता है। ये मान डिवाइस से बाहर नहीं जाते।</p>
+<h2>4. ऐप ऑफ़लाइन कैसे काम करता है</h2>
+<p>सभी इंजीनियरिंग गणनाएँ (स्लिंग टेंशन, क्रेन उपयोग, पैडआई जाँच, स्टील वज़न और अन्य टूल) अंतर्निहित सूत्रों से सीधे आपके डिवाइस पर होती हैं। गणना करने के लिए कोई इंटरनेट कनेक्शन या बाहरी सर्वर नहीं जोड़ा जाता। वेबसाइट को Progressive Web App के रूप में इंस्टॉल किया जा सकता है और इंस्टॉल के बाद बिना नेटवर्क के पूरी तरह काम करती है। Android ऐप पहले लॉन्च से ही ऑफ़लाइन काम करता है।</p>
+<h2>5. अनुमतियाँ</h2>
+<p>वेब ऐप कैमरा, संपर्क, लोकेशन, माइक्रोफ़ोन, स्टोरेज या अन्य डिवाइस अनुमति नहीं माँगता, सिवाय ऐप को इंस्टॉल और दिखाने के लिए जो आवश्यक है। Android ऐप कोई अनुमति नहीं माँगता।</p>
+<h2>6. बच्चों की गोपनीयता</h2>
+<p>यह ऐप लिफ्टिंग, रिगिंग और क्रेन उद्योग के पेशेवरों के लिए एक व्यावसायिक इंजीनियरिंग टूल है। यह बच्चों के लिए नहीं है, और यह जानबूझकर किसी से — बच्चों सहित — जानकारी एकत्र नहीं करता, क्योंकि यह कोई जानकारी एकत्र करता ही नहीं।</p>
+<h2>7. तृतीय-पक्ष सेवाएँ</h2>
+<p>ऐप किसी तृतीय-पक्ष एनालिटिक्स, विज्ञापन या डेटा-प्रसंस्करण सेवा को एकीकृत नहीं करता। यदि आप इस नीति या वेबसाइट को GitHub Pages के माध्यम से देखते हैं, तो सामान्य वेब होस्टिंग के हिस्से के रूप में GitHub मानक, अनाम सर्वर एक्सेस जानकारी (जैसे IP पता) लॉग कर सकता है; यह <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub की गोपनीयता वक्तव्य</a> के अंतर्गत आता है और ऐप के नियंत्रण से बाहर है। Android ऐप GitHub या किसी अन्य सर्वर से संपर्क नहीं करता।</p>
+<h2>8. इंजीनियरिंग अस्वीकरण</h2>
+<p>यह ऐप केवल संदर्भ के लिए प्रारंभिक इंजीनियरिंग अनुमान देता है। यह आपके दर्ज मानों को संग्रहीत, प्रेषित या उनकी सटीकता का मूल्यांकन नहीं करता — इनपुट और परिणाम उपयोग के दौरान केवल डिवाइस की मेमोरी में रहते हैं और ऐप बंद या रीलोड करने पर साफ़ हो जाते हैं (केवल भाषा पसंद और सुरक्षा-सूचना की स्वीकृति डिवाइस पर रहती है)। अंतिम लिफ्ट प्लान की हमेशा प्रमाणित रिगर या योग्य इंजीनियर द्वारा समीक्षा और स्वीकृति होनी चाहिए।</p>
+<h2>9. इस नीति में बदलाव</h2>
+<p>यदि यह नीति बदलती है, तो अद्यतन संस्करण इसी URL पर, संशोधित "अंतिम अपडेट" तिथि के साथ प्रकाशित किया जाएगा। बदलाव के बाद ऐप का निरंतर उपयोग संशोधित नीति की स्वीकृति माना जाएगा।</p>
+<h2>10. संपर्क</h2>
+<p>इस गोपनीयता नीति के बारे में प्रश्नों के लिए: <a href="mailto:muthurajjeyabal@gmail.com">muthurajjeyabal@gmail.com</a><br>वेबसाइट: <a href="https://jmrlifting.com" target="_blank" rel="noopener">jmrlifting.com</a></p>`
+},
+pt:{
+  pageTitle:"Política de Privacidade — JMR Calculadora de Içamento",
+  back:"← Voltar à JMR Calculadora de Içamento",
+  h1:"Política de Privacidade",
+  updated:"Última atualização: 29 de novembro de 2026",
+  short:"<strong>Resumo:</strong> A JMR Calculadora de Içamento não coleta, armazena, transmite nem compartilha nenhum dado pessoal. O site, o app web instalável e o app Android rodam inteiramente no seu dispositivo e funcionam totalmente offline.",
+  body:
+`<h2>1. Quem somos</h2>
+<p>A JMR Calculadora de Içamento ("o App") é um conjunto de calculadoras de engenharia para içamento, rigging, aço e offshore, publicado pela JMR Lifting Solutions &amp; Engineering. Está disponível como site e Progressive Web App, e como app Android no Google Play.</p>
+<h2>2. Coleta de dados</h2>
+<p>O App <strong>não</strong> coleta nenhum dado pessoal ou de uso. Especificamente, o App não:</p>
+<ul>
+<li>Exige criação de conta, login ou qualquer identificação pessoal</li>
+<li>Coleta nomes, e-mails, telefones ou dados de localização</li>
+<li>Usa análises, pixels de rastreamento ou identificadores de publicidade</li>
+<li>Envia qualquer dado a servidores remotos — todos os cálculos rodam localmente no seu dispositivo</li>
+<li>Usa cookies ou tecnologias de rastreamento semelhantes</li>
+<li>Compartilha, vende ou transfere informações a terceiros, porque nenhuma é coletada</li>
+</ul>
+<p>As únicas coisas salvas no seu dispositivo são o idioma escolhido e o fato de você ter aceitado o aviso de segurança. Elas ficam no armazenamento local do navegador (no site ou no app web) ou no armazenamento local do app Android. Nunca saem do dispositivo. Você pode apagá-las limpando os dados do site ou do app, ou desinstalando o app Android.</p>
+<h2>3. O app Android</h2>
+<p>O app Android de mesmo nome não coleta dados, não solicita permissões e funciona totalmente offline. Todos os arquivos vêm empacotados no app, então ele não precisa (e não solicita) acesso à internet. Como o site, ele armazena no dispositivo apenas o idioma escolhido e a aceitação do aviso de segurança. Esses valores nunca saem do dispositivo.</p>
+<h2>4. Como o App funciona offline</h2>
+<p>Todos os cálculos de engenharia (tensão em lingas, utilização do guindaste, verificação de olhal, pesos de aço e as demais ferramentas) são feitos diretamente no seu dispositivo com fórmulas embutidas. Nenhuma conexão à internet ou servidor externo é contactado para calcular. O site pode ser instalado como Progressive Web App e funciona plenamente sem rede após a instalação. O app Android funciona offline desde a primeira abertura.</p>
+<h2>5. Permissões</h2>
+<p>O app web não solicita acesso à câmera, contatos, localização, microfone, armazenamento ou qualquer outra permissão do dispositivo além do necessário para instalar e exibir o app. O app Android não solicita permissão alguma.</p>
+<h2>6. Privacidade de crianças</h2>
+<p>O App é uma ferramenta profissional de engenharia voltada a profissionais de içamento, rigging e guindastes. Não é dirigido a crianças e não coleta informações de ninguém, incluindo crianças, porque não coleta informação alguma.</p>
+<h2>7. Serviços de terceiros</h2>
+<p>O App não integra serviços de terceiros de análise, publicidade ou processamento de dados. Se você acessar esta política ou o site pelo GitHub Pages, a hospedagem do GitHub pode registrar informações padrão e anonimizadas de acesso ao servidor (como o endereço IP) como parte da hospedagem web normal; isso é regido pela <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Declaração de Privacidade do GitHub</a> e está fora do controle do App. O app Android não contacta o GitHub nem qualquer outro servidor.</p>
+<h2>8. Aviso de engenharia</h2>
+<p>Este App fornece apenas estimativas preliminares de engenharia para referência. Ele não armazena, transmite nem avalia a precisão dos valores que você informa — entradas e resultados existem apenas na memória do dispositivo durante o uso e são apagados ao fechar ou recarregar o App (somente o idioma escolhido e a aceitação do aviso de segurança permanecem no dispositivo). Os planos finais de içamento devem sempre ser revisados e aprovados por um Rigger certificado ou Engenheiro Qualificado.</p>
+<h2>9. Alterações desta política</h2>
+<p>Se esta política mudar, a versão atualizada será publicada neste mesmo URL, com a data de "Última atualização" revista. O uso contínuo do App após uma alteração constitui aceitação da política revisada.</p>
+<h2>10. Contato</h2>
+<p>Para dúvidas sobre esta política de privacidade: <a href="mailto:muthurajjeyabal@gmail.com">muthurajjeyabal@gmail.com</a><br>Site: <a href="https://jmrlifting.com" target="_blank" rel="noopener">jmrlifting.com</a></p>`
+},
+fr:{
+  pageTitle:"Politique de confidentialité — JMR Calculateur de Levage",
+  back:"← Retour à JMR Calculateur de Levage",
+  h1:"Politique de confidentialité",
+  updated:"Dernière mise à jour : 29 novembre 2026",
+  short:"<strong>En bref :</strong> JMR Calculateur de Levage ne collecte, ne stocke, ne transmet ni ne partage aucune donnée personnelle. Le site, l'application web installable et l'application Android s'exécutent entièrement sur votre appareil et fonctionnent totalement hors ligne.",
+  body:
+`<h2>1. Qui nous sommes</h2>
+<p>JMR Calculateur de Levage (« l'Application ») est une suite de calculateurs d'ingénierie pour le levage, l'élingage, l'acier et l'offshore, publiée par JMR Lifting Solutions &amp; Engineering. Elle est disponible sous forme de site et de Progressive Web App, ainsi que d'application Android sur Google Play.</p>
+<h2>2. Collecte de données</h2>
+<p>L'Application ne collecte <strong>aucune</strong> donnée personnelle ou d'utilisation. En particulier, l'Application :</p>
+<ul>
+<li>N'exige pas de création de compte, de connexion ni aucune identification personnelle</li>
+<li>Ne collecte pas de noms, d'adresses e-mail, de numéros de téléphone ni de données de localisation</li>
+<li>N'utilise pas d'analytique, de pixels de suivi ni d'identifiants publicitaires</li>
+<li>N'envoie aucune donnée à des serveurs distants — tous les calculs s'exécutent localement sur votre appareil</li>
+<li>N'utilise pas de cookies ni de technologies de suivi similaires</li>
+<li>Ne partage, ne vend ni ne transfère d'informations à des tiers, puisque aucune n'est collectée</li>
+</ul>
+<p>Les seules informations enregistrées sur votre appareil sont la langue choisie et le fait que vous avez accepté l'avis de sécurité. Elles sont stockées dans le stockage local du navigateur (sur le site ou l'application web) ou dans le stockage local de l'application Android. Elles ne quittent jamais votre appareil. Vous pouvez les effacer en effaçant les données du site ou de l'application, ou en désinstallant l'application Android.</p>
+<h2>3. L'application Android</h2>
+<p>L'application Android du même nom ne collecte aucune donnée, ne demande aucune autorisation et fonctionne entièrement hors ligne. Tous les fichiers sont intégrés dans l'application, elle n'a donc pas besoin d'accès à Internet (et n'en demande pas). Comme le site, elle ne stocke sur l'appareil que le choix de langue et l'acceptation de l'avis de sécurité. Ces valeurs ne quittent jamais l'appareil.</p>
+<h2>4. Fonctionnement hors ligne</h2>
+<p>Tous les calculs d'ingénierie (tension d'élingue, taux d'utilisation de la grue, vérification d'oreille de levage, poids d'acier et les autres outils) sont effectués directement sur votre appareil à l'aide de formules intégrées. Aucune connexion Internet ni aucun serveur externe n'est contacté pour effectuer un calcul. Le site est installable en tant que Progressive Web App et fonctionne pleinement sans réseau après l'installation. L'application Android fonctionne hors ligne dès le premier lancement.</p>
+<h2>5. Autorisations</h2>
+<p>L'application web ne demande pas l'accès à votre appareil photo, vos contacts, votre localisation, votre microphone, votre stockage ni aucune autre autorisation, au-delà de ce qui est nécessaire pour installer et afficher l'application. L'application Android ne demande aucune autorisation.</p>
+<h2>6. Confidentialité des enfants</h2>
+<p>L'Application est un outil d'ingénierie professionnel destiné aux professionnels du levage, de l'élingage et des grues. Elle ne s'adresse pas aux enfants et ne collecte sciemment aucune information auprès de quiconque, y compris les enfants, puisqu'elle ne collecte aucune information.</p>
+<h2>7. Services tiers</h2>
+<p>L'Application n'intègre aucun service tiers d'analytique, de publicité ou de traitement de données. Si vous consultez cette politique ou le site via GitHub Pages, l'hébergement de GitHub peut enregistrer des informations d'accès serveur standard et anonymisées (telles que l'adresse IP) dans le cadre de l'hébergement web habituel ; cela est régi par la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité de GitHub</a> et échappe au contrôle de l'Application. L'application Android ne contacte ni GitHub ni aucun autre serveur.</p>
+<h2>8. Avertissement d'ingénierie</h2>
+<p>Cette Application fournit uniquement des estimations d'ingénierie préliminaires à titre de référence. Elle ne stocke, ne transmet ni n'évalue l'exactitude des valeurs que vous saisissez — les entrées et les résultats n'existent que dans la mémoire de l'appareil pendant l'utilisation et sont effacés lorsque vous fermez ou rechargez l'Application (seuls le choix de langue et l'acceptation de l'avis de sécurité sont conservés sur l'appareil). Les plans de levage définitifs doivent toujours être examinés et approuvés par un élingueur certifié ou un ingénieur qualifié.</p>
+<h2>9. Modifications de cette politique</h2>
+<p>Si cette politique change, la version mise à jour sera publiée à cette même URL, avec une date de « Dernière mise à jour » révisée. L'utilisation continue de l'Application après une modification vaut acceptation de la politique révisée.</p>
+<h2>10. Contact</h2>
+<p>Pour toute question concernant cette politique de confidentialité : <a href="mailto:muthurajjeyabal@gmail.com">muthurajjeyabal@gmail.com</a><br>Site web : <a href="https://jmrlifting.com" target="_blank" rel="noopener">jmrlifting.com</a></p>`
+}
+};
+function currentLang(){
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && I18N[q]) return q;
+  try { const s = localStorage.getItem('jmr_lang'); if (s && I18N[s]) return s; } catch(e){}
+  const n = (navigator.language||'en').slice(0,2);
+  return I18N[n] ? n : 'en';
+}
+function setLang(id){
+  const t = I18N[id] || I18N.en;
+  document.documentElement.lang = id;
+  document.body.classList.remove('lang-ta','lang-hi','lang-en','lang-pt','lang-fr');
+  document.body.classList.add('lang-'+id);
+  document.title = t.pageTitle;
+  document.getElementById('backLink').textContent = t.back;
+  document.getElementById('docTitle').textContent = t.h1;
+  document.getElementById('updated').textContent = t.updated;
+  document.getElementById('short').innerHTML = t.short;
+  document.getElementById('body').innerHTML = t.body;
+  document.getElementById('langs').innerHTML = LANGS.map(l =>
+    '<button type="button" aria-pressed="'+(l.id===id)+'" onclick="setLang(\''+l.id+'\')">'+l.native+'</button>'
+  ).join('');
+  try { localStorage.setItem('jmr_lang', id); } catch(e){}
+  if (history.replaceState) {
+    const u = new URL(location.href);
+    u.searchParams.set('lang', id);
+    history.replaceState(null,'',u);
+  }
+}
+setLang(currentLang());
+</script>
 </body>
 </html>

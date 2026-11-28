@@ -1,4 +1,5 @@
 // JMR Lifting Calculator — offline-first service worker
+// v6: privacy policy covers the Android app and contact email.
 // v5: Noto Sans Tamil/Devanagari self-hosted; design polish.
 // v4: official JMR Lifting logo, favicon and PWA icons from jmrlifting.com.
 // v3 (v1 launch fixes): privacy.html + apple-touch-icon precached.
@@ -6,7 +7,7 @@
 // online, without needing to clear cache), cache-first for static icons
 // (which rarely change). Falls back to cache whenever there's no network,
 // so the app still works completely offline.
-const CACHE_NAME = 'jmr-lifting-calculator-v5';
+const CACHE_NAME = 'jmr-lifting-calculator-v6';
 const APP_SHELL = [
   './',
   './index.html',
